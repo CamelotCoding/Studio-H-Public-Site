@@ -25,21 +25,21 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Studio H">
 <meta property="og:title" content="Hollowmere: Cozy Witch Farm">
-<meta property="og:description" content="Grow a moonlit witch farm, brew potions and run a little apothecary. Free on the App Store and Google Play.">
+<meta property="og:description" content="New in 1.1: travel to the Wilds, the Beach and the Mountain, meet 10 new villagers, fall in love and team up with friends in co-ops. No energy bar, ever!">
 <meta property="og:url" content="https://studiohgames.com/hollowmere/download/">
-<meta property="og:image" content="https://studiohgames.com/hollowmere/share-out-now-2.jpg">
+<meta property="og:image" content="https://studiohgames.com/hollowmere/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hollowmere: Cozy Witch Farm, free on iPhone, iPad and Android. Hazel the witch harvesting her magical crops with Sootling, her black cat">
+<meta property="og:image:alt" content="Hollowmere: Cozy Witch Farm. Hazel the witch on her snowy winter farm, with lantern-lit paths, pine trees and her cottage">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hollowmere: Cozy Witch Farm">
-<meta name="twitter:description" content="Grow a moonlit witch farm, brew potions and run a little apothecary. Free on the App Store and Google Play.">
-<meta name="twitter:image" content="https://studiohgames.com/hollowmere/share-out-now-2.jpg">
+<meta name="twitter:description" content="New in 1.1: travel to the Wilds, the Beach and the Mountain, meet 10 new villagers, fall in love and team up with friends in co-ops. No energy bar, ever!">
+<meta name="twitter:image" content="https://studiohgames.com/hollowmere/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Saira:wght@700&family=Grenze+Gotisch&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="preload" as="image" href="/hollowmere/shots/farm-wide.webp">
+<link rel="preload" as="image" href="/hollowmere/shots/hero-winter-1920.webp" imagesrcset="/hollowmere/shots/hero-winter-900.webp 900w, /hollowmere/shots/hero-winter-1920.webp 1920w" imagesizes="100vw">
 <style>
   /* Download landing page for ads: always a moonlit night theme, one job (the App Store button). */
   :root {
@@ -53,7 +53,10 @@
   .site-header .home-link:hover { color: #fff; }
 
   /* Hero */
-  .dl-hero { --hero-img: url('/hollowmere/shots/farm-wide.webp'); padding: 40px 0 48px; text-align: center; }
+  .dl-hero { --hero-img: none; padding: 40px 0 48px; text-align: center; }
+  .hero-art { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; max-height: 380px; object-fit: cover; object-position: 46% 38%; margin: -40px 0 -56px; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+  .new-pill { display: inline-block; margin: 0 0 6px; padding: 5px 14px; border-radius: 999px; background: rgba(143, 209, 143, .16); border: 1px solid rgba(143, 209, 143, .5); color: #d6f2d6; font-weight: 600; font-size: .9rem; text-decoration: none; }
+  .new-pill:hover, .new-pill:focus-visible { background: rgba(143, 209, 143, .28); }
   .dl-hero::after { content: ''; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(transparent, var(--night)); pointer-events: none; }
   .dl-hero .wrap { position: relative; z-index: 1; }
   .dl-hero .moon { width: 64px; height: 64px; margin: 0 auto 8px; filter: drop-shadow(0 0 18px rgba(255, 214, 140, .7)); }
@@ -81,6 +84,9 @@
   .moment .icon svg { width: 28px; height: 28px; }
   .moment h3 { color: var(--gold); margin-bottom: .35em; }
   .moment p { margin: 0; color: var(--ink-soft); }
+  .whatsnew { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin-top: 22px; }
+  .whatsnew ul { margin: 0; padding-left: 1.15em; color: var(--ink-soft); }
+  .whatsnew li { margin: .3em 0; }
   .gallery img { border-color: #1b2860; background: var(--night-2); }
   .gallery figcaption { color: var(--candle-soft); }
 
@@ -140,7 +146,10 @@
 
   /* Desktop: hero splits into text + phone */
   @media (min-width: 960px) {
-    .dl-hero { padding: 72px 0 80px; text-align: left; background: linear-gradient(90deg, rgba(5, 12, 34, .88) 0%, rgba(5, 12, 34, .6) 50%, rgba(5, 12, 34, .2) 100%), linear-gradient(180deg, rgba(5, 12, 34, .1), rgba(5, 12, 34, .7) 90%), var(--hero-img) center 35% / cover no-repeat, var(--navy); }
+    .dl-hero { padding: 72px 0 80px; text-align: left; background: var(--navy); }
+    .hero-art { position: absolute; inset: 0; z-index: 0; height: 100%; max-height: none; aspect-ratio: auto; margin: 0; object-position: center 35%; -webkit-mask-image: none; mask-image: none; }
+    .dl-hero .wrap { z-index: 2; }
+    .dl-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(5, 12, 34, .88) 0%, rgba(5, 12, 34, .6) 50%, rgba(5, 12, 34, .2) 100%), linear-gradient(180deg, rgba(5, 12, 34, .1), rgba(5, 12, 34, .7) 90%); pointer-events: none; }
     .dl-hero .grid { display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; }
     .dl-hero .moon { margin-left: 0; }
     .dl-hero .headline, .dl-hero .pitch { margin-left: 0; }
@@ -162,8 +171,10 @@
 
 <main id="main">
   <section class="game-hero dl-hero" aria-labelledby="game-title">
+    <img class="hero-art" src="/hollowmere/shots/hero-winter-1920.webp" srcset="/hollowmere/shots/hero-winter-900.webp 900w, /hollowmere/shots/hero-winter-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="823" fetchpriority="high">
     <div class="wrap grid">
       <div>
+        <a class="new-pill" href="#whats-new">New in 1.1</a>
         <svg class="moon" viewBox="0 0 64 64" aria-hidden="true"><path d="M40 6a26 26 0 1 0 18 44A28 28 0 0 1 40 6z" fill="#ffd98a"/><circle cx="12" cy="12" r="2" fill="#fff3d0"/><circle cx="56" cy="20" r="1.5" fill="#fff3d0"/><circle cx="50" cy="8" r="1" fill="#fff3d0"/></svg>
         <h1 id="game-title">Hollowmere</h1>
         <p class="subtitle">Cozy Witch Farm</p>
@@ -188,11 +199,79 @@
         <p class="rating"><b>5.0</b> <span class="stars" aria-hidden="true">★★★★★</span> <span>on the App Store</span><span class="sr-only"> (rated 5 out of 5 stars)</span></p>
         <p class="cta-note">Free download · optional in-app purchases · iPhone, iPad and Android</p>
       </div>
-      <div class="hero-phone"><img src="/hollowmere/shots/farm.webp" alt="Hazel's farm with her cottage, bubbling cauldron, pumpkin patch, animal homes and crop fields" width="780" height="1691" loading="lazy"></div>
+      <div class="hero-phone"><img src="/hollowmere/shots/winter-farm.webp" alt="Hazel's snowy winter farm with her cottage, cauldron, red barn, apple orchard and crop fields" width="600" height="1304" loading="lazy"></div>
     </div>
   </section>
 
   <div class="wrap">
+    <section class="dl-section" id="whats-new" aria-labelledby="whatsnew-title">
+      <p class="eyebrow">The winter update</p>
+      <h2 id="whatsnew-title">What's new in 1.1</h2>
+      <p class="lead">Hollowmere 1.1 is our biggest update yet!</p>
+      <div class="whatsnew">
+        <article class="moment">
+          <h3>New places</h3>
+          <ul>
+            <li>Tap Travel to visit the Wilds, the Beach and the Mountain.</li>
+            <li>Forage in the Wilds and catch bugs with a net.</li>
+            <li>Comb the Beach at low tide and fish in the ocean from the pier.</li>
+            <li>Stargaze from the Mountain with Professor Orrin Starling.</li>
+            <li>Mine floors 9 and 10 in the deep mine.</li>
+          </ul>
+        </article>
+        <article class="moment">
+          <h3>New on the farm</h3>
+          <ul>
+            <li>Cows, a Cow Barn and the Creamery for fresh milk.</li>
+            <li>Rabbits with their own movable hutch.</li>
+            <li>The Orchard and a walk-in Greenhouse in the Eastern Grove, where any crop grows in any season.</li>
+            <li>New crops for experienced witches.</li>
+          </ul>
+        </article>
+        <article class="moment">
+          <h3>New in town</h3>
+          <ul>
+            <li>10 new villagers, with Wren's café, a tailor, a jeweler, a furniture store and a spice shop.</li>
+            <li>Trade with villagers.</li>
+            <li>Restore the Thimblewick Market Hall, build Orrin's Observatory and grow Morwen's Moon Garden.</li>
+          </ul>
+        </article>
+        <article class="moment">
+          <h3>Romance</h3>
+          <ul>
+            <li>Court one of 12 villagers with a Moonflower Bouquet, then marry your sweetheart with a Promise Ring.</li>
+            <li>A wedding on the village green, with the whole of Thimblewick there to cheer.</li>
+          </ul>
+        </article>
+        <article class="moment">
+          <h3>Friends and co-ops</h3>
+          <ul>
+            <li>Help on friends' farms, see what your friends have been up to, and fill the giant village stew pot together.</li>
+            <li>Join a Co-op with a code from a friend, or start your own and share its code.</li>
+            <li>Co-op Rankings: see how your co-op does this week and of all time.</li>
+            <li>Players 13+ can find new friends, join an open co-op, and choose to show their farm in Passing through.</li>
+            <li>Get a notification when you're invited to a co-op.</li>
+          </ul>
+        </article>
+        <article class="moment">
+          <h3>Story and events</h3>
+          <ul>
+            <li>Story chapters 13 and 14.</li>
+            <li>Every full moon now brings something special.</li>
+            <li>New events in January: the Quilting Bee and Kite Days.</li>
+            <li>Holiday lights and wreaths in town and on your farm (you can turn the farm ones off in Settings).</li>
+          </ul>
+        </article>
+        <article class="moment">
+          <h3>Style and decor</h3>
+          <ul>
+            <li>New hairstyles, hair colors and skin tones in the wardrobe.</li>
+            <li>New decor for your farm and your cottage, and flat pieces like rugs and paths now sit under other decor.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
     <section class="dl-section" aria-labelledby="moments">
       <p class="eyebrow">Life in the valley</p>
       <h2 id="moments">A little magic every day</h2>
@@ -200,33 +279,48 @@
       <div class="moments">
         <article class="moment">
           <div class="icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 29V15" stroke="#5fae6e" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M16 17C9 17 6 12 6 6c7 0 10 4 10 11z" fill="#5fae6e"/><path d="M16 15c0-6 3-10 10-10 0 6-3 10-10 10z" fill="#8fd18f"/><circle cx="24" cy="24" r="3" fill="#f2c14e"/></svg></div>
-          <h3>Grow enchanted crops</h3>
-          <p>Plant 25 magical crops, from quick Moonpetals and Glowcaps to rare ones that take a full day. Your farm keeps growing while you're away.</p>
+          <h3>Grow a magical farm</h3>
+          <p>Plant more than 25 crops, from quick-sprouting herbs to rare moonlit blooms, and grow fruit in the Orchard. Step inside the Greenhouse, where any crop grows in any season. Crops never wither, so come back whenever you like: your garden waits for you.</p>
         </article>
         <article class="moment">
           <div class="icon" aria-hidden="true"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="19" rx="8" ry="10" fill="#fffaf0" stroke="#c98f1f" stroke-width="2"/><path d="M8 9l3 3M24 9l-3 3M16 4v4" stroke="#9a7bd0" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-          <h3>Brew and run your apothecary</h3>
-          <p>Turn your harvest into potions, preserves and charms, then serve villagers at your own shop counter and fill town requests.</p>
-        </article>
-        <article class="moment">
-          <div class="icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 26l8-14 5 8 3-4 6 10z" fill="#9a7bd0"/><path d="M20 6l2 4 4 .6-3 3 .8 4.4-3.8-2-3.8 2 .8-4.4-3-3 4-.6z" fill="#f2c14e"/></svg></div>
-          <h3>Uncover a 12-chapter story</h3>
-          <p>Gentle secrets lead you into town, down to the water and deep underground. Catch 27 kinds of fish and dig through a glittering mine.</p>
+          <h3>Brew and sell</h3>
+          <p>Turn your harvest into potions, preserves and remedies at your stations, raise cows and churn fresh milk at the Creamery, then fill your apothecary shelves and serve the villagers who come knocking.</p>
         </article>
         <article class="moment">
           <div class="icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 15L16 6l10 9v11H6z" fill="#5b3b8c"/><rect x="13" y="18" width="6" height="8" rx="1" fill="#f2c14e"/><circle cx="25" cy="25" r="4" fill="#ff6f9f"/></svg></div>
-          <h3>Decorate farm and cottage</h3>
-          <p>Place plots, trees, lanterns and cozy pieces anywhere you like, furnish your cottage and dress Hazel in robes and hats.</p>
+          <h3>Decorate every corner</h3>
+          <p>Place your plots, trees, paths, lanterns and more than 500 decor pieces for your farm and cottage anywhere you like. Unlock eight new areas of land plus the Eastern Grove, and design the farm of your dreams.</p>
         </article>
         <article class="moment">
-          <div class="icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 27c0-7 3-12 8-12s8 5 8 12z" fill="#3b2f55"/><path d="M9 16l1-8 5 5M23 16l-1-8-5 5" fill="#3b2f55"/><circle cx="16" cy="15" r="7" fill="#3b2f55"/><circle cx="13" cy="15" r="1.4" fill="#ffd98a"/><circle cx="19" cy="15" r="1.4" fill="#ffd98a"/></svg></div>
-          <h3>A cat familiar by your side</h3>
-          <p>Sootling, your black cat familiar, keeps you company, and happy animals fill the meadow as your farm grows.</p>
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3l7 19H9z" fill="#5b3b8c"/><path d="M16 3c3 2 6 1 8 4-3 0-5 0-6 2z" fill="#5b3b8c"/><ellipse cx="16" cy="23" rx="13" ry="3.5" fill="#3b2f55"/><rect x="10.5" y="18" width="11" height="3" rx="1" fill="#f2c14e"/></svg></div>
+          <h3>Dress your witch</h3>
+          <p>Choose from 7 hairstyles, 9 hair colors and 6 skin tones, mix robes and hats in the wardrobe, and bring a familiar along for company.</p>
+        </article>
+        <article class="moment">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 26l8-14 5 8 3-4 6 10z" fill="#9a7bd0"/><path d="M20 6l2 4 4 .6-3 3 .8 4.4-3.8-2-3.8 2 .8-4.4-3-3 4-.6z" fill="#f2c14e"/></svg></div>
+          <h3>Explore the valley</h3>
+          <p>Follow a 14-chapter story that opens the village, the fishing pond and the deep mine. Travel to the Wilds to forage and catch bugs, comb the Beach at low tide and stargaze on the Mountain. Catch 40 kinds of fish in the pond and the ocean, dig through ten mine floors for gems and ore, and help the townsfolk with requests.</p>
+        </article>
+        <article class="moment">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11" cy="11" r="4" fill="#f2c14e"/><path d="M4 26c0-5 3-8 7-8s7 3 7 8z" fill="#9a7bd0"/><circle cx="22" cy="12" r="3.5" fill="#ffd98a"/><path d="M16 26c.5-4.5 2.8-7 6-7s6 2.5 6 7z" fill="#5fae6e"/></svg></div>
+          <h3>Meet the village</h3>
+          <p>Get to know 20 villagers. Visit Wren's café, the tailor, the jeweler, the furniture store and the spice shop, trade with your neighbors, and help restore the Market Hall and build Orrin's Observatory.</p>
+        </article>
+        <article class="moment">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="20" r="8" fill="none" stroke="#f2c14e" stroke-width="3"/><path d="M12 8l4-4 4 4-4 4z" fill="#9fd8ff"/></svg></div>
+          <h3>Fall in love</h3>
+          <p>Court one of 12 villagers with a Moonflower Bouquet, propose with a Promise Ring and celebrate your wedding on the village green with the whole of Thimblewick.</p>
         </article>
         <article class="moment">
           <div class="icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27S5 20 5 12a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 8-11 15-11 15z" fill="#ff6f9f"/></svg></div>
-          <h3>Visit friends' farms</h3>
-          <p>Drop by other witches' farms, send gifts, leave likes and stamp their guestbooks.</p>
+          <h3>Friends and co-ops</h3>
+          <p>Share your farm code, visit friends' farms, leave likes and send gifts. Team up in a co-op (join with a friend's code or share your own), fill the giant village stew pot together and climb the weekly Co-op Rankings. Players 13+ can also find new friends, join an open co-op and show their farm to passing witches.</p>
+        </article>
+        <article class="moment">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M20 5a11 11 0 1 0 7 19A12 12 0 0 1 20 5z" fill="#f2c14e"/><circle cx="9" cy="9" r="2" fill="#9a7bd0"/><circle cx="25" cy="13" r="1.5" fill="#5ee6c8"/></svg></div>
+          <h3>Seasonal events</h3>
+          <p>Celebrate limited-time festivals with special crops, treats and mini-games, and watch for something special every full moon.</p>
         </article>
       </div>
     </section>
@@ -239,14 +333,14 @@
     </div>
     <div class="gallery-wrap">
       <ul class="gallery">
-        <li><figure><img src="/hollowmere/shots/farm.webp" alt="Hazel's farm with her cottage, bubbling cauldron, pumpkin patch, animal homes and crop fields" width="780" height="1691" loading="lazy"><figcaption>Grow a cozy witch farm</figcaption></figure></li>
-        <li><figure><img src="/hollowmere/shots/town.webp" alt="The village with its fountain, chapel, market stalls and friendly townsfolk" width="780" height="1691" loading="lazy"><figcaption>A village full of friends</figcaption></figure></li>
-        <li><figure><img src="/hollowmere/shots/fishing.webp" alt="Fishing at the Farm Pond, choosing bait before casting a line" width="780" height="1691" loading="lazy"><figcaption>Fish the pond and the sea</figcaption></figure></li>
-        <li><figure><img src="/hollowmere/shots/mine.webp" alt="Hazel in the Moonstone Caverns, a deep mine floor full of crystal and ore rocks to break" width="780" height="1691" loading="lazy"><figcaption>Explore the deep mine</figcaption></figure></li>
-        <li><figure><img src="/hollowmere/shots/decor-shop.webp" alt="The Decor Shop open on its Nature tab, with trees, shrubs and wildflowers to place on the farm" width="780" height="1691" loading="lazy"><figcaption>Decorate every corner</figcaption></figure></li>
-        <li><figure><img src="/hollowmere/shots/wardrobe.webp" alt="The wardrobe, with Hazel in a pumpkin hat and scarf beside her familiar, and a row of saved looks" width="780" height="1691" loading="lazy"><figcaption>Dress your witch</figcaption></figure></li>
-        <li><figure><img src="/hollowmere/shots/visit.webp" alt="Visiting a friend's farm full of blossom trees, with Like, Stamp and Gift buttons" width="780" height="1691" loading="lazy"><figcaption>Visit friends' farms</figcaption></figure></li>
-        <li><figure><img src="/hollowmere/shots/event.webp" alt="The Harvest Feast event with a table of pies, the Falling Leaves mini-game and a daily feast list" width="780" height="1691" loading="lazy"><figcaption>Seasonal events</figcaption></figure></li>
+        <li><figure><img src="/hollowmere/shots/winter-farm.webp" alt="Hazel's snowy winter farm with her cottage, cauldron, red barn, apple orchard and crop fields" width="600" height="1304" loading="lazy"><figcaption>Grow a cozy witch farm</figcaption></figure></li>
+        <li><figure><img src="/hollowmere/shots/winter-town.webp" alt="The snowy village square with its fountain, holiday wreaths, market stalls and friendly villagers" width="600" height="1304" loading="lazy"><figcaption>A village full of friends</figcaption></figure></li>
+        <li><figure><img src="/hollowmere/shots/winter-event.webp" alt="The Frost Fair seasonal event with its prize track, tasks, shop and Event Pass" width="600" height="1304" loading="lazy"><figcaption>Seasonal events all year</figcaption></figure></li>
+        <li><figure><img src="/hollowmere/shots/winter-wardrobe.webp" alt="The wardrobe, with Hazel in a winter hat and scarf beside her cat familiar, and hats to choose from" width="600" height="1304" loading="lazy"><figcaption>Dress your witch</figcaption></figure></li>
+        <li><figure><img src="/hollowmere/shots/winter-decorate.webp" alt="The Decor Shop open on its Nature tab, with trees, shrubs and wildflowers to place on the farm" width="600" height="1304" loading="lazy"><figcaption>Decorate every corner</figcaption></figure></li>
+        <li><figure><img src="/hollowmere/shots/winter-visit.webp" alt="Visiting a friend's snowy farm, with Like, Stamp and Gift buttons" width="600" height="1304" loading="lazy"><figcaption>Visit friends' farms</figcaption></figure></li>
+        <li><figure><img src="/hollowmere/shots/winter-fishing.webp" alt="Fishing at the Farm Pond in winter, with the Fishing Derby and bait to choose before casting" width="600" height="1304" loading="lazy"><figcaption>Fish the pond and the sea</figcaption></figure></li>
+        <li><figure><img src="/hollowmere/shots/winter-mine.webp" alt="Hazel in the Moonstone Caverns, a deep mine floor full of crystal and ore rocks to break" width="600" height="1304" loading="lazy"><figcaption>Explore the deep mine</figcaption></figure></li>
       </ul>
     </div>
   </section>
@@ -304,7 +398,7 @@
       <p class="eyebrow">Coming up</p>
       <h2 id="feast">Winter Lights</h2>
       <div class="feast">
-        <img src="/hollowmere/shots/event.webp" alt="A seasonal festival in Hollowmere (the Harvest Feast) with event rewards, a mini-game and a daily festival list" width="780" height="1691" loading="lazy">
+        <img src="/hollowmere/shots/winter-event.webp" alt="A seasonal festival in Hollowmere (the Frost Fair) with its prize track, tasks and event shop" width="600" height="1304" loading="lazy">
         <div>
           <span class="date">December 17 – 28</span>
           <p class="lead">Seasonal festivals bring the valley to life with event crops, mini-games and special rewards. This December, grow Frostberries, collect Candle Glows and play a snowy mini-game during Winter Lights.</p>
