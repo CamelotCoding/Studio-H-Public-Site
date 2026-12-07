@@ -54,12 +54,14 @@
 
 <main id="main" class="legal">
 <h1>Hollowmere: Cozy Witch Farm: Privacy Policy</h1>
-<p class="meta">Effective date: November 3, 2026 · Studio H</p>
+<p class="meta">Effective date: December 6, 2026 · Studio H</p>
 
 <div class="box">
   <strong>The short version.</strong> Hollowmere is a farming game for players of all ages. Your farm is saved on your
   device. If you use the friends and farm-visit features, a copy of your farm and a random account ID are stored with
-  Google Firebase so friends can visit and your progress can be restored. The app also sends anonymous gameplay
+  Google Firebase so friends can visit and your progress can be restored. Players 13 and over can also find new friends
+  and co-ops through optional lists that show farm names and levels; players under 13 never appear in these lists and
+  never see them. The app also sends anonymous gameplay
   statistics and crash reports so we can fix bugs. We do not sell your personal information.
   Ads are optional, and players under 13 get only ads that are not personalised and no tracking. The newsletter is optional too, and you can unsubscribe at any time. You can delete
   your online account from inside the game at any time.
@@ -78,7 +80,7 @@ for the personal information described here. Contact us at <a href="mailto:devel
   <li><strong>Age group</strong>: the birth year you enter the first time you play. We use it only to decide which features and
     ad settings apply (see section 5). It is saved with your game progress.</li>
   <li><strong>Gameplay log</strong>: a short log of in-game events (for example "level up"), kept on your
-    device. In the iPhone and iPad app, anonymous gameplay statistics and crash reports are also sent to us, as
+    device. In the iPhone, iPad and Android apps, anonymous gameplay statistics and crash reports are also sent to us, as
     described in section 2.4.</li>
   <li><strong>Reminders</strong>: optional reminders such as "your crops are ready" are scheduled on your device.
     No push server is involved. Friend notifications are different; see section 2.3.</li>
@@ -92,49 +94,94 @@ your payment card, billing address or Apple ID. The store sends the game a confi
 transaction ID. We keep only these, in your save (and your cloud save, if you use it). We use them to deliver your item
 once, and to restore purchases on a new device.</p>
 
-<h3>2.3 Online features (friends, farm visits, cloud save)</h3>
+<h3>2.3 Online features (friends, co-ops, farm visits, cloud save)</h3>
 <p>Online features use Google Firebase (Firebase Authentication, Cloud Firestore and Firebase Cloud Messaging), with data
 stored in the United States. When you first use them, the game creates an <strong>anonymous account</strong> identified by a
 random ID. It does not contain your name or email. Depending on the features you use, we store:</p>
 <table>
   <tr><th>Data</th><th>Why</th><th>Who can see it</th></tr>
   <tr><td>Random account ID, a random device ID, and when you were last active</td><td>To run your online account and keep cloud saves in sync</td><td>Only the game's systems</td></tr>
-  <tr><td>Farm name, level, friend code, when you were last active, and number of likes</td><td>Shown on your farm and in friends lists</td><td>Other players</td></tr>
+  <tr><td>Farm name, level, friend code, when you were last active, and number of likes</td><td>Shown on your farm, in friends and co-op lists and, for players 13 and over, in the lists described in section 2.3.1</td><td>Other players</td></tr>
+  <tr><td>Whether you are 13 or over (a yes/no age-group flag worked out from the birth year you entered), and whether you turned off "Suggest my farm to other players"</td><td>So that players under 13 never appear in lists shown to players who are not their friends</td><td>Saved with your farm name and level, so other players' apps can read it; the game never shows it to anyone</td></tr>
   <tr><td>Farm snapshot (layout, crops, decorations, animals, level, witch's look)</td><td>So friends can visit your farm</td><td>Other players (for example friends, or anyone you give your farm code to)</td></tr>
   <tr><td>Friend code and friends list</td><td>To connect you with friends</td><td>You and your friends</td></tr>
   <tr><td>Likes, gifts and community event contributions</td><td>To deliver gifts and track shared goals</td><td>You, the other player involved, and totals for everyone</td></tr>
+  <tr><td>Your level as checked by our server, and when it was checked</td><td>So gifts from brand-new accounts can't be used to cheat (gifts open from level 5)</td><td>The game's systems; other players' apps can read it with your account ID</td></tr>
+  <tr><td>Gift wishlist (up to 3 gift items you pick)</td><td>So friends know which gift you would like</td><td>You and your friends</td></tr>
+  <tr><td>Friends activity (up to 10 recent moments, such as reaching a level, finishing a quest, a find or helping a friend, and your share of your Town Coven goal)</td><td>To show friends what you have been up to</td><td>You and your friends</td></tr>
+  <tr><td>Weekly friends leaderboard entry (farm name, event currency earned and likes received this week)</td><td>For the weekly leaderboard among friends</td><td>You and your friends</td></tr>
+  <tr><td>Team-ups (the team's 2 to 4 members, who must all be friends with the team's starter, and each member's farm name and items given to this week's order)</td><td>To fill a weekly order together</td><td>Members of the team</td></tr>
+  <tr><td>Co-ops: the co-op's name (made from a word list), its leader and members, each member's farm name and weekly contributions (numbers only), crop requests and who filled them, and co-op invitations from friends (with the inviter's farm name)</td><td>To run co-ops and their weekly goals</td><td>Members of the co-op; an invitation is seen by the friend invited</td></tr>
+  <tr><td>Open co-op settings: whether the leader opened the co-op to everyone, and its language</td><td>To list the co-op in Find a Co-op (section 2.3.1)</td><td>Members of the co-op, and players 13 and over who find it in the list</td></tr>
+  <tr><td>Players a leader removed from an open co-op (account ID and date)</td><td>So a removed player can't rejoin that co-op from the open list</td><td>That co-op's leader and the removed player</td></tr>
+  <tr><td>Co-op leaderboard (the co-op's name, number of members, weekly score and rank; never players' names)</td><td>For the weekly and all-time co-op rankings</td><td>All players</td></tr>
+  <tr><td>Your "Show my farm to neighbors" choice, with the date and your level when you turned it on</td><td>To list your farm in Passing through (section 2.3.1)</td><td>Only the game's systems</td></tr>
   <tr><td>Cloud save (a copy of your game progress)</td><td>To restore your farm on a new device</td><td>Only you</td></tr>
-  <tr><td>Notification token, language and age group (only if you allow notifications)</td><td>To tell you about gifts, likes and guestbook stamps from friends</td><td>Only the game's systems</td></tr>
+  <tr><td>Notification token, language and age group (only if you allow notifications)</td><td>To tell you about gifts, likes and guestbook stamps from friends, co-op invitations from friends, and your co-op reaching a reward</td><td>Only the game's systems</td></tr>
   <tr><td>Reports (a fixed reason, such as "name", with no free text) and blocks</td><td>To keep the community safe</td><td>Studio H moderators; blocks are visible only to you</td></tr>
   <tr><td>Bug reports you send (your text, up to 3 screenshots you pick, app version, device model, screen size, language, game progress and recent errors)</td><td>To fix the problem you reported</td><td>Studio H only</td></tr>
   <tr><td>Promo codes you redeem</td><td>So each code is used once per player</td><td>Only the game's systems</td></tr>
 </table>
 <p>Hollowmere has no chat and no free-text messages between players; gifts and likes are fixed in-game items.</p>
+<p>Some checks run on our server rather than in the game, for example the level check on gifts and building the lists
+in section 2.3.1. They use only the information listed in this section.</p>
+
+<h3>2.3.1 Finding friends and co-ops (13 and over only)</h3>
+<p>These lists are only for players who told us they are 13 or over. Players under 13, and players who have not answered
+the age question, are never listed, are never in an open co-op, and never see these lists. Farms whose name was hidden
+by our moderators, was reported several times, or doesn't pass our name filter are left out.</p>
+<ul>
+  <li><strong>Suggested friends</strong>: every 6 hours our server makes lists of farms at level 5 or above that were
+    played in the last 3 days, grouped by level. Other players 13 and over may see your farm name and level and send you
+    a friend request; you choose whether to accept. This is on unless you turn off
+    <em>Settings → Your farm → Suggest my farm to other players</em>.</li>
+  <li><strong>Open co-ops</strong>: a co-op leader who is 13 or over can open their co-op to everyone. The Find a Co-op
+    list shows the co-op's name, how many members it has, how active it is and its language. It does not show members'
+    names. Players 13 and over who join can then see the other members, as in any co-op. The leader can close the co-op
+    at any time, and it leaves the list after 14 days without activity.</li>
+  <li><strong>Passing through</strong>: if you turn on <em>Settings → Your farm → Show my farm to neighbors</em> (off
+    unless you turn it on), your farm may appear on the Town notice board of other players 13 and over. Each day our
+    server picks up to 60 farms that were played in the last 7 days, and each player sees 3 of them. They see your farm
+    name and level, can visit a read-only copy of your farm, leave a like or a guestbook stamp, and send you a friend
+    request. They can't change anything. Turn the setting off at any time; your farm is not picked again, and the
+    day's list is replaced the next day.</li>
+</ul>
 <p>Firebase also processes technical information, such as IP address and device or app identifiers, to provide the
 service and prevent abuse. See <a href="https://firebase.google.com/support/privacy">Firebase's privacy information</a>.</p>
 
 <h3>2.4 Gameplay statistics and crash reports</h3>
-<p>To find bugs and make the game better, the iPhone and iPad app sends gameplay statistics and crash reports through
+<p>To find bugs and make the game better, the iPhone, iPad and Android apps send gameplay statistics and crash reports through
 Google Firebase.</p>
 <ul>
   <li><strong>Google Analytics for Firebase (GA4)</strong>: which screens and game features are used, tutorial and level
     progress, in-game coins and moonstones earned and spent, whether optional ads and store purchases were started or
     finished, app start-up time and frame rate. Firebase uses a random app-installation identifier to count devices.
-    Google signals are off, and Google keeps this data for 2 months.</li>
+    Google signals are off, and Google keeps this data for 14 months.</li>
   <li><strong>Firebase Crashlytics</strong>: crash and diagnostic details, such as the error, the screen you were on,
     memory warnings, device model, operating system and app version. Google keeps crash reports for up to 90 days.</li>
 </ul>
 <p>This data is not linked to your identity. We do <strong>not</strong> attach your name, email, account ID or farm name.
-We do not use the advertising identifier for it, and we never use it for advertising or to build a profile of you.
+We do not use the advertising identifier for it, and we never use it to show you personalized ads or to build a profile of you.
 For players under 13, statistics are anonymous events only, with no personal settings attached.</p>
 
 <h3>2.5 Sign in with Apple (optional, 13 and over)</h3>
 <p>Players aged 13 or over can link their account with Sign in with Apple to keep their farm safe across
 devices. Apple then shares a user identifier and, if you allow it, your name and an email address with us. That address can be Apple's
-private relay address. We use these to sign you in and to answer support requests: Studio H keeps a private list of
-signed-in players' email addresses, player IDs, farm names and friend codes, stored in Google Sheets, so we can find your
-account when you contact us. If you agree, we also use your email address for the Hollowmere newsletter (section 2.9).
+private relay address. We use these to sign you in and to find your account when you contact us for support. If you agree, we also use your email address for the Hollowmere newsletter (section 2.9).
 Sign in with Apple is not offered to players under 13.</p>
+
+<h3>2.5.1 Sign in with Google (optional, 13 and over, Android)</h3>
+<p>In the Android app, players aged 13 or over can link their account with Sign in with Google to keep their farm safe
+across devices. The game asks Google only for your email address. Google then shares a user identifier and your email
+address with us, along with the basic profile details Google includes with every sign-in (your name and profile
+picture). These are stored with your account in Firebase Authentication. The game uses the identifier to sign you in and
+shows your email address in <em>Settings → Account</em>. We use these details the same way as Sign in with Apple
+details (section 2.5): to sign you in, to answer support requests and, if you agree, for the Hollowmere newsletter
+(section 2.9). To remove them, use <em>Settings → Account → Delete account</em>: the game asks you to confirm with the
+same Google account, then deletes your online data (section 6) and your account, including its link to your Google
+account and the email address stored with it. You can also remove Hollowmere's access in your Google Account settings;
+this stops future sign-ins but does not delete your farm or account data, so use Delete account or email us for that.
+Sign in with Google is not offered to players under 13.</p>
 
 <h3>2.6 Game Center (optional, 13 and over, iPhone and iPad)</h3>
 <p>The game can show achievements through Apple Game Center. Apple runs Game Center, handles the sign-in, and stores
@@ -163,7 +210,7 @@ provided by Google AdMob.</p>
 services</a>.</p>
 
 <h3>2.9 Newsletter (optional, 13 and over)</h3>
-<p>When you sign in with Apple, the game offers occasional emails from Studio H about Hollowmere updates, events and new
+<p>When you sign in with Apple or Google, the game offers occasional emails from Studio H about Hollowmere updates, events and new
 games. You can untick the box to say no. In the EU, EEA, UK, Switzerland and Canada, or if we can't tell your region, the
 box starts unticked, and you receive emails only if you tick it. You can stop at any time with the unsubscribe link in every email, or by turning off
 <em>Settings → Account → Email me Hollowmere news</em>. For newsletter players we store your email address, the date you
@@ -182,7 +229,7 @@ legal obligations.</p>
 
 <h2>4. Sharing</h2>
 <p>We share information only with service providers that run parts of the game for us: Google (Firebase, including
-Analytics, Crashlytics and Cloud Messaging; AdMob; and Google Sheets for our private support list), an email service provider for the newsletter,
+Analytics, Crashlytics and Cloud Messaging; and AdMob), an email service provider for the newsletter,
 and Apple or Google for purchases, sign-in and Game Center. We also share it when the law requires, or to protect the safety of players.
 Other players see only what is listed as visible in section 2.3. If Studio H is ever involved in a merger or sale, this
 policy will continue to apply to your information.</p>
@@ -192,14 +239,17 @@ policy will continue to apply to your information.</p>
 any preferred answer. If you are under 13, or have not yet answered, the game automatically:</p>
 <ul>
   <li>shows only ads that are marked as directed to children and are not personalised, and never asks for tracking permission;</li>
-  <li>sends only anonymous gameplay statistics and crash reports (section 2.4), never linked to the child and never used for advertising;</li>
-  <li>does not offer Sign in with Apple, Game Center or the newsletter, and does not collect email addresses;</li>
+  <li>sends only anonymous gameplay statistics and crash reports (section 2.4), never linked to the child and never used for personalized ads;</li>
+  <li>does not offer Sign in with Apple, Sign in with Google, Game Center or the newsletter, and does not collect email addresses;</li>
   <li>replaces free-text farm names with a pre-approved word list;</li>
+  <li>never lists the farm in Suggested friends, open co-ops or Passing through, never lets the player into an open co-op, and does not show these lists;</li>
   <li>asks a grown-up to pass a parent check before any purchase, before opening any outside link, before sending a bug report, and before changing the age setting.</li>
 </ul>
 <p>For players under 13, the only online information stored is the random account ID, the farm snapshot and
-name chosen from the word list, friends, likes and gifts, the cloud save, a notification token if notifications are
-allowed, and any bug report a grown-up helps to send. We use these only to provide the game
+name chosen from the word list, friends, likes and gifts (with the server-checked level of gifts they send), the
+wishlist, friends activity, friends leaderboard and team-ups they share with friends, co-op membership if a friend invites
+them, a note that the player is under 13 (so they are never listed), the cloud save, a notification token if notifications
+are allowed, and any bug report a grown-up helps to send. We use these only to provide the game
 ("support for internal operations" under the US Children's Online Privacy Protection Act, COPPA). Parents and guardians can review or delete this information at any time
 by using <em>Settings → Account → Delete account</em> in the game, or by emailing
 <a href="mailto:developer@studiohgames.com">developer@studiohgames.com</a> with the player's friend code. If we learn that we collected
@@ -209,11 +259,22 @@ other personal information from a child under 13, we will delete it.</p>
 <ul>
   <li>On-device data stays until you delete it: reset the game in Settings, or uninstall the game.</li>
   <li>Online account data is kept while your account is active. When you delete your account, your profile, farm snapshot,
-    friends, gifts, notification token, newsletter record and cloud save are deleted within 30 days. Backups expire on Google's schedule.</li>
-  <li>Your email address in our support list is kept while your account exists and removed when you delete your account.
+    friends, gifts, wishlist, friends activity and leaderboard entry, team-ups, server-checked level, notification token,
+    newsletter record and cloud save are deleted within 30 days. You also leave your co-op (if you led it, the next
+    member becomes leader, and an empty co-op is deleted), your farm is removed from the Suggested friends and Passing
+    through lists, and records of removals from open co-ops that involve you are deleted. Your numbers for the current
+    week stay in that week's co-op and community totals, without your farm name. Backups expire on Google's schedule.</li>
+  <li>The Suggested friends lists are rebuilt every 6 hours, the open co-op list every 30 minutes and the Passing
+    through list every day, so a farm or co-op that no longer qualifies drops off at the next rebuild.</li>
+  <li>Your sign-in email address is kept while your account exists and removed when you delete your account.
     Newsletter details are kept until you unsubscribe or delete your account.</li>
-  <li>Gameplay statistics are kept for 2 months, and crash reports for up to 90 days.</li>
-  <li>Moderation reports and bug reports are kept for up to 12 months, then deleted. A report you filed may remain for that time even after you delete your account; it contains your random account ID but not your name or email.</li>
+  <li>Gameplay statistics are kept for 14 months, and crash reports for up to 90 days.</li>
+  <li>Moderation reports are kept for up to 12 months, then deleted. Reports you filed are deleted when you delete your account.</li>
+  <li>Bug reports are kept for up to 12 months after they were sent, then deleted. Each bug report is copied into our
+    private bug tracker: the tracker entry holds the report number, date, app version, device, screen size, language,
+    game progress and recent errors, but not your account ID; your text and screenshots are kept in a separate private
+    area of the tracker. Deleting your account removes your bug reports from our online database straight away; copies
+    already in our private tracker are kept to fix the bug and deleted 12 months after the report was sent.</li>
 </ul>
 
 <h2>7. Your choices and rights</h2>
@@ -224,6 +285,9 @@ other personal information from a child under 13, we will delete it.</p>
   <li><strong>Newsletter:</strong> use the unsubscribe link in any email, or turn off <em>Settings → Account → Email me
     Hollowmere news</em>.</li>
   <li><strong>Reminders and notifications:</strong> turn them off in the game's settings or in your device's notification settings.</li>
+  <li><strong>Suggested friends:</strong> turn off <em>Settings → Your farm → Suggest my farm to other players</em>.</li>
+  <li><strong>Passing through:</strong> turn off <em>Settings → Your farm → Show my farm to neighbors</em>.</li>
+  <li><strong>Co-ops:</strong> leave a co-op at any time; a leader can close an open co-op at any time.</li>
   <li><strong>Access, correction, deletion, portability, objection:</strong> depending on where you live (for example under the GDPR,
     the UK GDPR, or US state laws such as the CCPA/CPRA), you may have these rights. Email us to use them; we will respond within the
     time the law requires. You may also complain to your local data protection authority.</li>
