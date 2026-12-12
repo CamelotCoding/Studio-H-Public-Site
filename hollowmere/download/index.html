@@ -471,6 +471,42 @@
     a.innerHTML = play.innerHTML;
   })();
 </script>
+<script>
+  // Store campaign tags: App Store campaign link (ct) and Google Play referrer from the visitor's source, plus a store_click event.
+  (function () {
+    try {
+      var KEY = 'hm_dl_source', src = null;
+      try { src = sessionStorage.getItem(KEY); } catch (e) {}
+      if (!src) {
+        var q = new URLSearchParams(location.search), ref = '';
+        try { ref = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; } catch (e) {}
+        if (q.get('utm_source')) src = q.get('utm_source');
+        else if (q.get('fbclid') || /(^|\.)(facebook\.com|fb\.com|instagram\.com|messenger\.com)$/.test(ref)) src = 'facebook';
+        else if (ref && ref !== location.hostname.toLowerCase()) src = ref.replace(/^www\./, '').replace(/\.(com|co\.[a-z]+|[a-z]+)$/, '');
+        else src = 'website';
+        src = String(src).toLowerCase();
+        try { sessionStorage.setItem(KEY, src); } catch (e) {}
+      }
+      var fb = src === 'facebook';
+      var ct = fb ? 'FB' : (src.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40) || 'website');
+      var appUrl = 'https://apps.apple.com/app/apple-store/id6826611308?pt=2207525&ct=' + ct + '&mt=8';
+      var medium = fb ? 'social' : (src === 'website' ? 'none' : 'referral');
+      var referrer = encodeURIComponent('utm_source=' + src + '&utm_medium=' + medium + '&utm_campaign=' + (fb ? 'fb_boost' : 'download_page'));
+      document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (a) { a.href = appUrl; });
+      document.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+        if (a.href.indexOf('referrer=') < 0) a.href = a.href + (a.href.indexOf('?') < 0 ? '?' : '&') + 'referrer=' + referrer;
+      });
+      document.addEventListener('click', function (e) {
+        try {
+          var a = e.target.closest && e.target.closest('a[href]');
+          if (!a || typeof gtag !== 'function') return;
+          var store = a.href.indexOf('apps.apple.com') >= 0 ? 'app_store' : a.href.indexOf('play.google.com') >= 0 ? 'google_play' : '';
+          if (store) gtag('event', 'store_click', { store: store, source: src, transport_type: 'beacon' });
+        } catch (err) {}
+      }, true);
+    } catch (err) {}
+  })();
+</script>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
