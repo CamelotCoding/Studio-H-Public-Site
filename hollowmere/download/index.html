@@ -72,7 +72,10 @@
   .store-badge--big b { font-size: 1.45rem; }
   .store-badge--big:hover, .store-badge--big:focus-visible { transform: translateY(-2px); box-shadow: 0 0 0 5px rgba(255, 184, 92, .3), 0 14px 34px -8px rgba(255, 184, 92, .7); }
   .cta-note { margin: 12px 0 0; font-size: .92rem; color: #cfd6ee; }
-  .hero-phone { display: none; }
+  .hero-video { margin: 26px auto 0; max-width: 480px; }
+  /* Phones/tablets: store buttons straight after the headline so they sit on the first screen */
+  @media (max-width: 959px) { .dl-hero .grid { display: flex; flex-direction: column; align-items: center; } .hero-copy { display: contents; } .dl-hero .grid > *, .hero-copy > * { order: 2; } .hero-copy > .new-pill, .hero-copy > .moon, .hero-copy > h1, .hero-copy > .subtitle, .hero-copy > .headline { order: 0; } .hero-copy > .cta-row, .hero-copy > .rating, .hero-copy > .cta-note, .dl-hero .grid > .hero-video { order: 1; } .dl-hero .grid > .hero-video { width: 100%; margin-bottom: 8px; } .hero-copy > .pitch { margin-top: 18px; } .hero-copy > .chips { align-self: stretch; } }
+  .hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 18px; border: 1px solid rgba(255, 184, 92, .35); background: #0b1238; box-shadow: 0 0 0 1px rgba(255, 184, 92, .15), 0 20px 50px -18px rgba(0, 0, 0, .9), 0 0 70px -24px rgba(255, 184, 92, .5); }
 
   /* Sections */
   .dl-section { padding: 56px 0 0; }
@@ -150,12 +153,11 @@
     .hero-art { position: absolute; inset: 0; z-index: 0; height: 100%; max-height: none; aspect-ratio: auto; margin: 0; object-position: center 35%; -webkit-mask-image: none; mask-image: none; }
     .dl-hero .wrap { z-index: 2; }
     .dl-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(5, 12, 34, .88) 0%, rgba(5, 12, 34, .6) 50%, rgba(5, 12, 34, .2) 100%), linear-gradient(180deg, rgba(5, 12, 34, .1), rgba(5, 12, 34, .7) 90%); pointer-events: none; }
-    .dl-hero .grid { display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; }
+    .dl-hero .grid { display: grid; grid-template-columns: 1fr minmax(320px, 440px); gap: 48px; align-items: center; }
     .dl-hero .moon { margin-left: 0; }
     .dl-hero .headline, .dl-hero .pitch { margin-left: 0; }
     .dl-hero .chips, .dl-hero .cta-row { justify-content: flex-start; }
-    .hero-phone { display: block; }
-    .hero-phone img { width: 100%; aspect-ratio: 390 / 844; object-fit: cover; border-radius: 34px; border: 6px solid #0b1238; box-shadow: 0 0 0 1px rgba(255, 184, 92, .35), 0 30px 60px -20px rgba(0, 0, 0, .9), 0 0 80px -20px rgba(255, 184, 92, .5); transform: rotate(2deg); }
+    .hero-video { margin: 0; }
   }
   @media (prefers-reduced-motion: reduce) { .store-badge--big, .sticky-cta { transition: none; } }
 </style>
@@ -173,7 +175,7 @@
   <section class="game-hero dl-hero" aria-labelledby="game-title">
     <img class="hero-art" src="/hollowmere/shots/hero-winter-1920.webp" srcset="/hollowmere/shots/hero-winter-900.webp 900w, /hollowmere/shots/hero-winter-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="823" fetchpriority="high">
     <div class="wrap grid">
-      <div>
+      <div class="hero-copy">
         <a class="new-pill" href="#whats-new">New in 1.1</a>
         <svg class="moon" viewBox="0 0 64 64" aria-hidden="true"><path d="M40 6a26 26 0 1 0 18 44A28 28 0 0 1 40 6z" fill="#ffd98a"/><circle cx="12" cy="12" r="2" fill="#fff3d0"/><circle cx="56" cy="20" r="1.5" fill="#fff3d0"/><circle cx="50" cy="8" r="1" fill="#fff3d0"/></svg>
         <h1 id="game-title">Hollowmere</h1>
@@ -199,7 +201,11 @@
         <p class="rating"><b>5.0</b> <span class="stars" aria-hidden="true">★★★★★</span> <span>on the App Store</span><span class="sr-only"> (rated 5 out of 5 stars)</span></p>
         <p class="cta-note">Free download · optional in-app purchases · iPhone, iPad and Android</p>
       </div>
-      <div class="hero-phone"><img src="/hollowmere/shots/winter-farm.webp" alt="Hazel's snowy winter farm with her cottage, cauldron, red barn, apple orchard and crop fields" width="600" height="1304" loading="lazy"></div>
+      <div class="hero-video">
+        <video controls playsinline muted autoplay loop preload="metadata" poster="/hollowmere/download/hollowmere-15s-poster.jpg" width="720" height="720" aria-label="15-second Hollowmere gameplay video: Hazel's snowy winter farm, village and events">
+          <source src="/hollowmere/download/hollowmere-15s.mp4" type="video/mp4">
+        </video>
+      </div>
     </div>
   </section>
 
