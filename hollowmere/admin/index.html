@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Hollowmere admin</title>
+<!--
+  Private Hollowmere admin page (not linked anywhere): promo codes and reported farm names, the same tools as the
+  in-game Moderation screen. Sign-in is a Firebase email link; only uids listed in Firestore admins/{uid} get the tools.
+
+  catalog.json (ids + English names for the reward pickers) is generated from the game repo, not by hand.
+  To regenerate it, save this as a .ts file inside a checkout of this site (vite-node can't run scripts from /tmp),
+  then run it from the game repo:  cd <game repo> && npx vite-node <site>/tmp-gen.ts  (and delete the script after).
+
+    import { ALL_ITEM_IDS, COSMETICS, itemName } from '<game repo>/src/game/data';
+    import { DECOR } from '<game repo>/src/game/decor';
+    import { housePicks, productPicks, promoLooks } from '<game repo>/src/game/promoCatalog';
+    import { writeFileSync } from 'node:fs';
+    const p = (a) => a.map((x) => [x.id, x.name]);
+    writeFileSync('<site>/hollowmere/admin/catalog.json', JSON.stringify({
+      products: p(productPicks()), items: ALL_ITEM_IDS.map((id) => [id, itemName(id)]),
+      wear: p(COSMETICS), decor: p(DECOR), house: p(housePicks()), looks: p(promoLooks()),
+    }));
+-->
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/brand/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#09163c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Saira:wght@700&family=Grenze+Gotisch&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/hollowmere/admin/admin.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/brand/icon.svg" alt="" width="40" height="40"><span>Studio H</span></a>
+    <span class="ad-title">Hollowmere admin</span>
+  </div>
+</header>
+
+<main class="wrap ad-main">
+  <section id="v-loading"><p class="ad-note">Loading…</p></section>
+
+  <section id="v-signin" hidden>
+    <form class="ad-card" id="f-signin" novalidate>
+      <h1 class="ad-h">Sign in</h1>
+      <p class="ad-note">We'll email you a sign-in link. No password needed.</p>
+      <label class="ad-field">Email<input id="in-email" type="email" autocomplete="email" required></label>
+      <button class="ad-btn primary" type="submit">Email me a link</button>
+    </form>
+  </section>
+
+  <section id="v-sent" hidden>
+    <div class="ad-card">
+      <h1 class="ad-h">Check your email</h1>
+      <p>We sent a sign-in link to <b id="sent-to"></b>. Open it on this device and browser to finish signing in.</p>
+    </div>
+  </section>
+
+  <section id="v-confirm" hidden>
+    <form class="ad-card" id="f-confirm" novalidate>
+      <h1 class="ad-h">Confirm your email</h1>
+      <p class="ad-note">This link was opened in a different browser. Enter the email the link was sent to.</p>
+      <label class="ad-field">Email<input id="in-confirm" type="email" autocomplete="email" required></label>
+      <button class="ad-btn primary" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <section id="v-denied" hidden>
+    <div class="ad-card">
+      <h1 class="ad-h">This account isn't an admin</h1>
+      <p>Signed in as <b id="denied-email"></b>. To make it an admin, add a document <code>admins/<span id="denied-uid"></span></code> in the Firebase console (Firestore).</p>
+      <button class="ad-btn ghost" type="button" data-signout>Sign out</button>
+    </div>
+  </section>
+
+  <section id="v-tools" hidden>
+    <div class="ad-row-h ad-bar"><span class="ad-note">Signed in as <b id="who"></b></span><button class="ad-btn small ghost" type="button" data-signout>Sign out</button></div>
+    <section id="sec-promo" aria-label="Promo codes"></section>
+    <section id="sec-reports" aria-label="Reported farm names"></section>
+  </section>
+  <div id="ad-lists"></div>
+</main>
+<p class="ad-toast" id="ad-toast" role="status" aria-live="polite" hidden></p>
+<script type="module" src="/hollowmere/admin/main.js"></script>
+</body>
+</html>

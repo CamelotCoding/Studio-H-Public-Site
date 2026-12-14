@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hollowmere: Cozy Witch Farm — Redeem a code</title>
+<meta name="description" content="Got a Hollowmere gift code? Enter it with your friend code and your gift arrives in your Friends inbox in the game.">
+<link rel="canonical" href="https://studiohgames.com/hollowmere/redeem/">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180">
+<meta name="theme-color" content="#09163c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Studio H">
+<meta property="og:title" content="Redeem a Hollowmere code">
+<meta property="og:description" content="Enter your gift code and friend code, then collect your gift in your Friends inbox in Hollowmere.">
+<meta property="og:url" content="https://studiohgames.com/hollowmere/redeem/">
+<meta property="og:image" content="https://studiohgames.com/hollowmere/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Saira:wght@700&family=Grenze+Gotisch&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  /* Redeem page: the same moonlit night look as the download page; one job (send a code to a farm). */
+  :root {
+    --night: #070d26; --candle: #ffb85c; --candle-soft: #ffe3b0; --moss: #8fd18f; --rose: #ff9a8a;
+    --bg: var(--night); --card: rgba(255, 255, 255, .06); --ink: #fff7ea; --ink-soft: #cfd6ee; --line: rgba(255, 255, 255, .14);
+    --shadow: 0 18px 40px -20px rgba(0, 0, 0, .85); color-scheme: dark;
+  }
+  body { background: radial-gradient(120% 60% at 50% 0%, #142057 0%, var(--night) 60%) fixed, var(--night); color: var(--ink); }
+  .site-header { background: rgba(7, 13, 38, .92); border-bottom-color: rgba(255, 255, 255, .08); }
+  .site-header .home-link { color: #c9d3ee; font-weight: 600; font-size: .95rem; text-decoration: none; }
+  .site-header .home-link:hover { color: #fff; }
+  .rd-hero { text-align: center; padding: 32px 0 8px; }
+  .rd-hero .moon { width: 56px; height: 56px; margin: 0 auto 6px; display: block; filter: drop-shadow(0 0 18px rgba(255, 214, 140, .7)); }
+  .rd-hero h1 { font-family: var(--font-game); font-weight: 400; font-size: clamp(2.8rem, 13vw, 4.4rem); line-height: 1; color: var(--gold); margin: 0; text-shadow: 0 4px 0 rgba(5, 12, 34, .55); }
+  .rd-hero p { color: var(--candle-soft); margin: 8px auto 0; max-width: 26em; }
+  .rd-card { max-width: 460px; margin: 22px auto 0; background: linear-gradient(160deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02)); border: 1px solid var(--line); border-radius: 18px; padding: 22px 18px; box-shadow: var(--shadow); }
+  .rd-field { display: block; margin: 0 0 18px; }
+  .rd-field > span { display: block; font-weight: 600; color: #fff; margin-bottom: 6px; }
+  .rd-field input { width: 100%; font: 600 1.25rem/1.2 var(--font); letter-spacing: .08em; text-transform: uppercase; color: #fff; background: rgba(7, 13, 38, .7); border: 1px solid rgba(255, 184, 92, .4); border-radius: 12px; padding: 13px 14px; }
+  .rd-field input::placeholder { color: rgba(207, 214, 238, .45); letter-spacing: .08em; }
+  .rd-field input:focus { outline: 2px solid var(--candle); outline-offset: 1px; }
+  .rd-field input[aria-invalid="true"] { border-color: var(--rose); }
+  .rd-hint { display: block; margin-top: 6px; font-size: .9rem; color: var(--ink-soft); }
+  .rd-btn { width: 100%; justify-content: center; font-size: 1.15rem; padding: 14px 20px; border-radius: 14px; background: var(--candle); color: #2a1806; box-shadow: 0 0 0 4px rgba(255, 184, 92, .18), 0 10px 30px -8px rgba(255, 184, 92, .55); }
+  .rd-btn:hover { background: #ffc677; }
+  .rd-btn[disabled] { opacity: .6; cursor: progress; }
+  .rd-msg { margin: 16px 0 0; padding: 12px 14px; border-radius: 12px; font-weight: 600; }
+  .rd-msg[hidden] { display: none; }
+  .rd-msg.good { background: rgba(143, 209, 143, .16); border: 1px solid rgba(143, 209, 143, .55); color: #dff5df; }
+  .rd-msg.bad { background: rgba(255, 154, 138, .13); border: 1px solid rgba(255, 154, 138, .5); color: #ffe1dc; }
+  .rd-help { max-width: 460px; margin: 22px auto 0; color: var(--ink-soft); font-size: .95rem; }
+  .rd-help h2 { font: 600 1.05rem/1.3 var(--font); color: var(--candle-soft); margin: 0 0 6px; text-transform: none; letter-spacing: 0; }
+  .rd-help p { margin: 0 0 12px; }
+  .site-footer { margin-top: 48px; border-top-color: rgba(255, 255, 255, .08); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/brand/icon.svg" alt="" width="40" height="40"><span>Studio H</span></a>
+    <a class="home-link" href="/hollowmere/">About Hollowmere</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="rd-hero" aria-labelledby="rd-title">
+    <svg class="moon" viewBox="0 0 64 64" aria-hidden="true"><path d="M40 6a26 26 0 1 0 18 44A28 28 0 0 1 40 6z" fill="#ffd98a"/><circle cx="12" cy="12" r="2" fill="#fff3d0"/><circle cx="56" cy="20" r="1.5" fill="#fff3d0"/><circle cx="50" cy="8" r="1" fill="#fff3d0"/></svg>
+    <h1 id="rd-title">Redeem a code</h1>
+    <p>Got a Hollowmere gift code? Send it to your farm here.</p>
+  </section>
+
+  <form class="rd-card" id="rd-form" novalidate>
+    <label class="rd-field">
+      <span>Gift code</span>
+      <input id="rd-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="ABCD-1234" aria-describedby="rd-code-hint">
+      <small class="rd-hint" id="rd-code-hint">Type it with or without the dash.</small>
+    </label>
+    <label class="rd-field">
+      <span>Your friend code</span>
+      <input id="rd-friend" name="friendCode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="K7QM2P" aria-describedby="rd-friend-hint">
+      <small class="rd-hint" id="rd-friend-hint">Find it in Hollowmere: tap Friends, then the My farm tab. It's under "Your friend code".</small>
+    </label>
+    <button class="btn rd-btn" id="rd-send" type="submit">Redeem</button>
+    <p class="rd-msg" id="rd-msg" role="status" aria-live="polite" hidden></p>
+  </form>
+
+  <section class="rd-help" aria-label="How it works">
+    <h2>How it works</h2>
+    <p>Your gift is sent to the farm with this friend code. Open Hollowmere, tap Friends, then Inbox, and collect the message from Studio H.</p>
+    <p>Each code can be used once per farm. We only use your friend code to find your farm.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span data-year>2026</span> Studio H</p>
+    <nav aria-label="Footer">
+      <a href="/hollowmere/">Hollowmere home</a>
+      <a href="/hollowmere/privacy/">Privacy</a>
+      <a href="/hollowmere/terms/">Terms</a>
+    </nav>
+  </div>
+</footer>
+<script src="/hollowmere/redeem/redeem.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
