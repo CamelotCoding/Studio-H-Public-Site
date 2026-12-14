@@ -8,21 +8,55 @@ const REDEEM_URL = 'https://us-central1-hollowmere-camelot.cloudfunctions.net/pr
 const CODE_RE = /^[A-Z0-9][A-Z0-9-]{1,30}[A-Z0-9]$/;
 const FRIEND_RE = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/;
 
-const MESSAGES = {
-  ok: 'Your gift is waiting in your Friends inbox in Hollowmere. Open the game, tap Friends, then Inbox to collect it.',
-  no_code: 'Please enter your gift code.',
-  bad_format: "That doesn't look like a gift code. Codes look like ABCD-1234.",
-  bad_friend: 'Friend codes have 6 letters and numbers, like K7QM2P.',
-  bad_code: "We couldn't find that code. Please check it and try again.",
-  expired: 'Sorry, this code has expired.',
-  used_up: 'Sorry, this code has already been used up.',
-  already_redeemed: 'This farm has already redeemed this code.',
-  farm_not_found: "We couldn't find a farm with that friend code. Please check it in the game and try again.",
-  not_for_child: "Sorry, this code can't be used on this farm.",
-  too_many_tries: 'Too many tries. Please wait a little while and try again.',
-  server_error: 'Something went wrong on our side. Please try again in a few minutes.',
-  offline: "We couldn't reach the gift service. Please check your connection and try again.",
+// Page text lives in i18n/<code>.json (flat keys); English fills any missing key.
+const LANGS = ['en', 'de', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'uk', 'vi', 'zh-Hans', 'zh-Hant'];
+let EN = {};
+let TEXT = {};
+const tr = (key) => TEXT[key] ?? EN[key] ?? key;
+
+/** ?lang=<code>, else the browser's preferred languages matched to ours, else English. */
+function pickLang() {
+  const asked = new URLSearchParams(location.search).get('lang');
+  if (asked && LANGS.includes(asked)) return asked;
+  for (const raw of navigator.languages || [navigator.language || '']) {
+    const tag = String(raw).toLowerCase();
+    if (tag.startsWith('zh')) return /hant|tw|hk|mo/.test(tag) ? 'zh-Hant' : 'zh-Hans';
+    if (tag.startsWith('pt')) return 'pt-BR';
+    const base = tag.split('-')[0];
+    const hit = LANGS.find((l) => l.toLowerCase() === base);
+    if (hit) return hit;
+  }
+  return 'en';
+}
+
+const loadJson = async (code) => {
+  try {
+    const res = await fetch(`/hollowmere/redeem/i18n/${code}.json`);
+    return res.ok ? await res.json() : {};
+  } catch {
+    return {};
+  }
 };
+
+async function applyLang() {
+  const lang = pickLang();
+  EN = await loadJson('en');
+  TEXT = lang === 'en' ? EN : await loadJson(lang);
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach((n) => { if (tr(n.dataset.i18n) !== n.dataset.i18n) n.textContent = tr(n.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-content]').forEach((n) => n.setAttribute('content', tr(n.dataset.i18nContent)));
+  const pick = document.getElementById('rd-lang');
+  pick.value = lang;
+  pick.addEventListener('change', () => {
+    const u = new URL(location.href);
+    u.searchParams.set('lang', pick.value);
+    location.href = u.toString();
+  });
+}
+applyLang();
+
+
+const ERRORS = ['bad_code', 'expired', 'used_up', 'already_redeemed', 'farm_not_found', 'not_for_child', 'too_many_tries', 'server_error'];
 
 const form = document.getElementById('rd-form');
 const codeIn = document.getElementById('rd-code');
@@ -34,7 +68,7 @@ const cleanCode = (s) => String(s || '').toUpperCase().replace(/[\s_]+/g, '').re
 const cleanFriend = (s) => String(s || '').toUpperCase().replace(/[\s\-_.]/g, '');
 
 function show(key, good) {
-  msg.textContent = MESSAGES[key] || MESSAGES.server_error;
+  msg.textContent = tr(`msg_${key}`);
   msg.className = `rd-msg ${good ? 'good' : 'bad'}`;
   msg.hidden = false;
 }
@@ -58,7 +92,7 @@ form.addEventListener('submit', async (e) => {
   if (!FRIEND_RE.test(friendCode)) { mark(friendIn, true); friendIn.focus(); return show('bad_friend'); }
 
   btn.disabled = true;
-  btn.textContent = 'Sending…';
+  btn.textContent = tr('sending');
   msg.hidden = true;
   try {
     const res = await fetch(REDEEM_URL, {
@@ -75,12 +109,12 @@ form.addEventListener('submit', async (e) => {
       const err = data && typeof data.error === 'string' ? data.error : (res.status === 429 ? 'too_many_tries' : 'server_error');
       if (err === 'bad_code' || err === 'expired' || err === 'used_up' || err === 'already_redeemed') mark(codeIn, true);
       if (err === 'farm_not_found') mark(friendIn, true);
-      show(MESSAGES[err] ? err : 'server_error');
+      show(ERRORS.includes(err) ? err : 'server_error');
     }
   } catch {
     show('offline');
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Redeem';
+    btn.textContent = tr('button');
   }
 });
