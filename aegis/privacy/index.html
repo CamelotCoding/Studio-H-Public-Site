@@ -54,14 +54,14 @@
 
 <main id="main" class="legal">
 <h1>Aegis of the Ancients: Privacy Policy</h1>
-<p class="meta">Effective date: November 4, 2026 · Studio H</p>
+<p class="meta">Effective date: December 15, 2026 · Studio H</p>
 
 <div class="box">
-  <strong>The short version.</strong> Aegis of the Ancients plays offline, and your progress is saved on your device.
-  There are no accounts, no chat and no analytics, and we run no game servers. Ads are optional rewarded ads from
-  Google AdMob, which collects some device information to show them; you choose whether to allow tracking, and if you
-  buy Remove Ads no ads are loaded at all. Purchases go through Apple. If you send us a bug report, you choose what
-  to send and how. We do not sell your personal information.
+  <strong>The short version.</strong> Aegis of the Ancients plays offline, and your progress is saved on your device
+  (and, if you use them, in your own iCloud or Google Play Games account). There are no accounts, no chat and no analytics.
+  Ads are optional rewarded ads from Google AdMob, which collects some device information to show them; you choose whether
+  to allow tracking, and if you buy Remove Ads no ads are loaded at all. Purchases go through Apple or Google Play. If you
+  send us a bug report, it goes to our bug tracker only when you tap Send. We do not sell your personal information.
 </div>
 
 <h2>1. Who we are</h2>
@@ -72,29 +72,57 @@ for the personal information described here. Contact us at <a href="mailto:devel
 
 <h3>2.1 Stored only on your device</h3>
 <ul>
+  <li><strong>Age group</strong>: the first time the game starts, it asks for your year of birth. Only the age group it falls in
+    (under 13, 13 to 17, or 18 and over) is kept, in the game's settings on your device. The year itself is not stored or sent
+    anywhere. The age group decides how ads and purchases work (sections 2.3 and 2.4).</li>
   <li><strong>Game progress</strong>: battles won, stars, upgrades, heroes, unlocked items, challenge results and records,
     achievements and settings (such as language, sound and game speed). It is kept in the app's storage on your device.</li>
   <li><strong>Recent errors</strong>: the last few technical error messages from the current session, kept in memory so
     they can be added to a bug report if you choose to send one (section 2.5). They are not sent anywhere on their own.</li>
 </ul>
 
-<h3>2.2 Apple services: iCloud and Game Center</h3>
+<h3>2.2 Cloud saves, leaderboards and achievements</h3>
 <p>Where these features are turned on in your version of the game, and you are signed in to them on your device:</p>
 <ul>
-  <li><strong>iCloud</strong>: a copy of your game progress is kept in Apple's iCloud key-value storage so it can be merged
-    across devices signed in to the same Apple ID. It is stored in your own iCloud account; we cannot see it. If iCloud is
+  <li><strong>iCloud</strong> (iPhone and iPad): a copy of your game progress is kept in Apple's iCloud key-value storage so it can
+    be merged across devices signed in to the same Apple ID. It is stored in your own iCloud account; we cannot see it. If iCloud is
     off, the game keeps a local save only.</li>
-  <li><strong>Game Center</strong>: the game signs in to Game Center, reports achievements, and posts scores to three
+  <li><strong>Game Center</strong> (iPhone and iPad): the game signs in to Game Center, reports achievements, and posts scores to three
     leaderboards (endless waves, daily challenge score and campaign stars). Your Game Center nickname and scores are visible
     to other players as Game Center allows. Game Center is run by Apple under
     <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</li>
+  <li><strong>Google Play Games</strong> (Android): the game signs in to Google Play Games, unlocks achievements, posts scores to the
+    same three leaderboards, and keeps a copy of your progress in Play Games Saved Games in your own Google account so it can be
+    restored on another device. Your Play Games name and scores are visible to other players as your Play Games settings allow.
+    Play Games is run by Google under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
+  <li><strong>Android backup</strong>: Android may include the game's saved data in your own Google backup, as it does for other
+    apps, if backup is turned on in your device settings.</li>
 </ul>
-<p>The game may also ask iOS to show Apple's own rating prompt after a win. Ratings are handled entirely by Apple.</p>
+<h3>2.2a Your account and cloud save</h3>
+<p>Once the age question is answered, the game quietly creates an anonymous account with Google Firebase Authentication: a
+random user ID with no name, email or other details. It is used to keep a backup of your progress and, if you turn reminders on,
+to deliver notifications.</p>
+<ul>
+  <li><strong>Cloud save</strong>: a compressed copy of your game progress (battles won, stars, upgrades, hero levels, unlocked
+    items, settings) is stored in our Google Firebase project under your account's ID, at most every few minutes and only when it
+    changed. It is used only to restore and merge your progress across devices. It is not shared with anyone.</li>
+  <li><strong>Linking an account</strong> (optional, in <em>Settings &rarr; Account</em>): you can link your account with Sign in
+    with Apple (iPhone and iPad) or Google Sign-In (Android), so your progress can be restored on a new device. We then receive the
+    ID Apple or Google gives the game and the email address they share (with Sign in with Apple you can hide your email, in which
+    case we receive a relay address). We use it only to sign you in. Players under 13 are never asked to link an account, and
+    <em>Settings &rarr; Account</em> asks a grown-up first.</li>
+  <li id="delete-account"><strong>Deleting your account</strong>: <em>Settings &rarr; Account &rarr; Delete account</em> deletes your account, your
+    cloud save, your notification token and the bug reports you sent from our servers, and revokes the game's Sign in with Apple
+    access. The progress on your device stays (and is no longer backed up). You can also email us to delete your account.</li>
+</ul>
+<p>The game may also ask your device to show the store's own rating prompt after a win. Ratings are handled entirely by Apple or Google.</p>
 
 <h3>2.3 Purchases</h3>
-<p>In-app purchases are processed by Apple (App Store). We never see your payment card or billing details. The game
-receives a confirmation of the purchase (product and transaction ID) so it can unlock your item, and it can restore purchases
-through the App Store. If Apple refunds a purchase, the item it unlocked may be removed from the game. There are no subscriptions.</p>
+<p>In-app purchases are processed by Apple (App Store) on iPhone and iPad, and by Google (Google Play Billing) on Android. We never
+see your payment card or billing details. The game receives a confirmation of the purchase (product and transaction or order ID)
+so it can unlock your item, and it can restore purchases through the store. Players under 13 are asked to get a grown-up to
+type a number before any purchase screen opens; parents can turn this check on or off in the game's Settings. If a purchase is refunded, the item it unlocked may be
+removed from the game. There are no subscriptions.</p>
 
 <h3>2.4 Advertising</h3>
 <p>Aegis has optional rewarded ads only: the game never shows an ad on its own, and you choose to watch one in exchange for
@@ -102,60 +130,121 @@ an in-game bonus. Ads are provided by Google AdMob (the Google Mobile Ads SDK, w
 consent).</p>
 <ul>
   <li>On first launch, where the law requires it (for example in the EEA, the UK and Switzerland), Google's consent form asks
-    for your choices about ads. Then iOS asks whether the game may track you across other companies' apps and websites.</li>
-  <li>AdMob may collect device identifiers (the advertising identifier only if you allow tracking), IP address and approximate
+    for your choices about ads. On iPhone and iPad, iOS then asks whether the game may track you across other companies' apps and websites.</li>
+  <li>AdMob may collect device identifiers (on iOS, the advertising identifier only if you allow tracking; on Android, the
+    Android advertising ID unless you have deleted it in your device settings), IP address and approximate
     location derived from it, ad interactions, and diagnostic information, in order to show, measure and improve ads and to
     prevent fraud. If you decline tracking or consent, you may still see ads, but they are not personalised.</li>
+  <li><strong>Under 13:</strong> ads are requested as child-directed (COPPA) and under the age of consent, limited to content rated
+    for general audiences, and never personalised. The consent form and the tracking question are not shown. Google's own
+    rules for these ads apply (Google Play Families policy for Android).</li>
+  <li><strong>13 to 17:</strong> ads are never personalised and the tracking question is not shown.</li>
   <li>If you buy <strong>Remove Ads</strong>, the game does not load AdMob or show the consent form or tracking question again.</li>
 </ul>
 <p>You can change your consent choices at any time in the game's <em>Settings → Privacy choices</em> (where offered in your region),
-and tracking in iOS <em>Settings → Privacy &amp; Security → Tracking</em>. See
+tracking in iOS <em>Settings → Privacy &amp; Security → Tracking</em>, and the advertising ID on Android in
+<em>Settings → Privacy → Ads</em> (or <em>Google → Ads</em>, depending on the device). See
 <a href="https://policies.google.com/technologies/ads">how Google uses information from apps that use its services</a>.</p>
 
 <h3>2.5 Bug reports (only if you send one)</h3>
-<p>The game has a <em>Report a bug</em> screen. Nothing is sent unless you choose to send it: the report leaves your device by
-email, through your device's share sheet, or by copying it to the clipboard. Besides what you write, a report includes game
-details unless you untick that box: the app version, device model, iOS version, language, screen size, a summary of your progress
-and purchases, the battle in progress (if any) and recent error messages. You can read them on the form before sending. It does not include your name or contact details, but if you send it by email we will see
-your email address, and we use it only to reply to you.</p>
+<p>The game has a <em>Report a bug</em> screen. Nothing is sent until you tap <strong>Send</strong>. A report contains what you
+write, up to three screenshots you choose to attach, and game details: the app version and build, the platform, device model,
+operating system version, screen size, language, the battle, mode, difficulty and wave you were on, a one-line summary of that
+fight, your campaign stars, how long the current session has lasted, and the most recent error messages. It does not include your
+name or contact details. To send it, the game signs in to Google Firebase with a random anonymous ID that is not linked to you.</p>
+<p>Reports are stored in our Google Firebase project and copied into our private bug tracker on GitHub, which only Studio H can
+read. They are deleted after 12 months. After sending, the game shows a report number; quote it if you want us to delete your
+report sooner. If you email us instead, we will see your email address and use it only to reply to you.</p>
 
-<h3>2.6 What the game does not do</h3>
-<p>Aegis has no player accounts, no chat or messages between players, no analytics or crash-reporting service, and no game
-servers of our own.</p>
+<h3>2.6 Reminders and settings from our server</h3>
+<ul>
+  <li><strong>Reminders</strong>: if you allow reminders, the game schedules at most one notification a day on your device (for
+    example when a new daily trial or monthly festival starts). You can turn them off in Settings. They are created and kept on your device; nothing is sent to us.</li>
+  <li><strong>Push notifications</strong>: when you allow reminders, the game may also register a notification token with Google
+    Firebase Cloud Messaging (and, on iPhone and iPad, Apple's push service) so we can occasionally tell you about new battles or
+    events. We store the token with your account's ID, your device type (iPhone/iPad or Android) and the game's language, so a
+    message arrives in your language. Turning reminders off deletes the token. For players under 13, notifications from our server
+    are only turned on when a grown-up enables reminders in Settings.</li>
+  <li><strong>Event settings</strong>: at launch the game may read public event settings (such as the dates of a seasonal event)
+    from our Google Firebase project. Nothing about you is sent with this request; like any internet request, it reveals your IP
+    address to Google, which runs the server.</li>
+  <li><strong>Sharing</strong>: if you choose to share a battle result, the image goes to the app you pick in your device's share
+    sheet. It is not sent to us.</li>
+</ul>
+
+<h3>2.7 Crash reports</h3>
+<p>If the game crashes or hits an error, it sends a crash report to Google Firebase Crashlytics so we can fix it. A report holds
+what went wrong and where in the game's code, the app version and build, the device model, operating system version, free memory
+and disk space, the time, the last few steps the game took (for example "battle 12 start"), and a random installation ID that
+Crashlytics creates for this app. It holds nothing you type and no advertising ID. Crash reports are sent for every player,
+children included, and are used only to fix the game. Google keeps them for 90 days.</p>
+
+<h3>2.8 Game statistics (players 13 and over)</h3>
+<p>For players who said they are 13 or older, the game sends statistics to Google Analytics for Firebase: which screens are
+opened, which battles are started and won (civilization, difficulty, stars, wave reached), when the tutorial is started and
+finished, when the Store is opened, which purchases are started and whether they went through, which optional ads were watched,
+how long the game is played, and device details (model, operating system, language, country from the IP address). They are tied
+to a random app-instance ID that Firebase creates, never to your name or to an advertising ID; the game turns off Google's
+advertising-ID collection and ad signals, and the statistics are not used for advertising. In the EU, EEA, UK and Switzerland the game asks first and sends nothing unless you choose <em>Share</em>.
+You can turn them off at any time in
+<em>Settings &rarr; Share game statistics</em>; turning them off also deletes the app-instance ID on your device.
+<strong>Players under 13, and players who have not answered the age question, send no statistics at all.</strong></p>
+
+<h3>2.9 What the game does not do</h3>
+<p>Aegis has no public profiles, no chat and no messages between players. It does not ask for your location, contacts,
+microphone or camera (the bug report screen lets you pick screenshots from your photos).</p>
 
 <h2>3. How we use information</h2>
 <p>We use the information above only to run the game, deliver purchases, show optional ads, answer support requests and bug
 reports, fix problems, and meet legal obligations. We do not sell personal information, and we do not use it for profiling
 beyond the ad settings described above.</p>
 <p><strong>Legal bases (EU/UK):</strong> performance of our agreement with you (running the game and the features you choose),
-legitimate interests (answering reports and fixing bugs), consent (personalised ads, which you can withdraw at any time), and
+legitimate interests (answering reports, crash reports and fixing bugs, and game statistics, which you can turn off), consent (personalised ads, which you can withdraw at any time), and
 legal obligations.</p>
 
 <h2>4. Sharing</h2>
-<p>Information is shared only with the companies that run parts of the game: Google (AdMob) for ads, and Apple for purchases,
-iCloud and Game Center. We also share it when the law requires, or to protect the safety of players. If Studio H is ever
+<p>Information is shared only with the companies that run parts of the game: Google for ads (AdMob), Android purchases
+(Google Play Billing), Google Play Games, accounts, cloud saves, push notifications, bug reports, crash reports and game statistics (Firebase); Apple for iPhone and iPad purchases, iCloud and Game Center;
+and GitHub, which hosts our private bug tracker. We also share it when the law requires, or to protect the safety of players. If Studio H is ever
 involved in a merger or sale, this policy will continue to apply to your information.</p>
 
 <h2>5. Children</h2>
-<p>Aegis is a strategy game with fantasy combat and is not designed specifically for young children. It does not ask for
-anyone's age and collects no personal information directly from players. If you are a parent or guardian and believe your
-child has sent us personal information, for example in a bug report email, contact
+<p>Aegis is a strategy game with fantasy combat for players of all ages. It asks a neutral age question the first time it starts
+(section 2.1) and keeps only the age group on the device. For players under 13: ads are child-directed, rated for general
+audiences and never personalised; there is no tracking question; the game shows no limited-time countdowns, offer cards or
+offerings (tips); purchases and links to web pages ask a grown-up first; the game sends no statistics (section 2.8); they never see a prompt to link an account, and <em>Settings &rarr; Account</em>
+asks a grown-up first; and notifications from our server stay off unless a grown-up turns reminders on in Settings (section 2.6).
+Their anonymous account and cloud save are used only to keep their progress (section 2.2a). Crash reports are
+still sent, only to fix the game (section 2.7). We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your
+child has sent us personal information, for example in a bug report, contact
 <a href="mailto:developer@studiohgames.com">developer@studiohgames.com</a> and we will delete it. You can use Apple's
-Screen Time to require approval for purchases and to limit ad tracking.</p>
+Screen Time, or Google Family Link on Android, to require approval for purchases and to limit ad tracking.</p>
 
 <h2>6. How long we keep information</h2>
 <ul>
-  <li>On-device data stays until you delete it: reset your progress in Settings, or uninstall the game. An iCloud copy stays in
-    your iCloud account until you remove it in your iCloud settings.</li>
-  <li>Bug reports and support emails are kept only as long as needed to answer them and fix the problem, and no longer than 24 months.</li>
+  <li>On-device data stays until you delete it: reset your progress in Settings, or uninstall the game. An iCloud or Google Play
+    Games copy stays in your own account until you remove it in that account's settings.</li>
+  <li>Your account, cloud save and notification token are kept until you delete your account (<em>Settings &rarr; Account</em>
+    or by email). A notification token Google reports as no longer valid is deleted when we next send a message.</li>
+  <li>Records of purchases and refunds that Apple and Google send to us (product, transaction or order ID, date, price, store
+    country) are kept for as long as tax and accounting law requires.</li>
+  <li>Bug reports are deleted automatically after 12 months. Support emails are kept only as long as needed to answer them, and
+    no longer than 24 months.</li>
+  <li>Crash reports are kept for 90 days. Game statistics are kept for 14 months, then deleted.</li>
   <li>AdMob keeps data according to Google's own policies.</li>
 </ul>
 
 <h2>7. Your choices and rights</h2>
 <ul>
-  <li><strong>Ads:</strong> rewarded ads are always optional. Manage tracking in iOS Settings → Privacy &amp; Security → Tracking, and
+  <li><strong>Ads:</strong> rewarded ads are always optional. Manage tracking in iOS Settings → Privacy &amp; Security → Tracking, the advertising ID in
+    Android's Settings, and
     consent choices in the game's <em>Settings → Privacy choices</em> where offered. Remove Ads turns ads off completely.</li>
+  <li><strong>Game statistics:</strong> turn them off in the game's <em>Settings &rarr; Share game statistics</em>.</li>
   <li><strong>Your save:</strong> reset it in the game's Settings, or uninstall the game.</li>
+  <li><strong>Your account:</strong> link, sign out or delete it in <em>Settings &rarr; Account</em>; deleting it removes your cloud
+    save, notification token and bug reports from our servers.</li>
+  <li><strong>Notifications:</strong> turn reminders off in the game's Settings, or in your device's notification settings.</li>
+  <li><strong>Bug reports:</strong> email us the report number shown after sending and we will delete that report.</li>
   <li><strong>Access, correction, deletion, portability, objection:</strong> depending on where you live (for example under the GDPR,
     the UK GDPR, or US state laws such as the CCPA/CPRA), you may have these rights. Email us to use them; we will respond within the
     time the law requires. You may also complain to your local data protection authority.</li>
@@ -169,8 +258,9 @@ Screen Time to require approval for purchases and to limit ad tracking.</p>
 Clauses, for information transferred from the EU, UK or elsewhere.</p>
 
 <h2>9. Security</h2>
-<p>Your progress stays on your device or in your own iCloud account, and ad and purchase traffic is encrypted in transit by Google
-and Apple. No system is perfectly secure, but we work to protect your information.</p>
+<p>Your progress stays on your device, in your own iCloud or Google Play Games account, and in your cloud save, which only
+your account can read. Ad, purchase and bug report traffic is
+encrypted in transit, and bug reports can only be read by Studio H. No system is perfectly secure, but we work to protect your information.</p>
 
 <h2>10. Changes</h2>
 <p>We will post any changes here and update the effective date. If a change is significant, we will tell you in the game.</p>
