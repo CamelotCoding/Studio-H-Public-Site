@@ -58,7 +58,10 @@
 
 <div class="box">
   <strong>The short version.</strong> Aegis of the Ancients plays offline, and your progress is saved on your device
-  (and, if you use them, in your own iCloud or Google Play Games account). There are no accounts, no chat and no analytics.
+  (and, if you use them, in your own iCloud or Google Play Games account). The game also keeps an anonymous cloud-save ID
+  for every player; players 13 and older may choose to sign in with Apple or Google to keep their progress across devices,
+  and you can delete your account and its data in Settings. There is no chat. Players 13 and older send game statistics,
+  which they can turn off in Settings; younger players send none.
   Ads are optional rewarded ads from Google AdMob, which collects some device information to show them; you choose whether
   to allow tracking, and if you buy Remove Ads no ads are loaded at all. Purchases go through Apple or Google Play. If you
   send us a bug report, it goes to our bug tracker only when you tap Send. We do not sell your personal information.
@@ -109,8 +112,10 @@ to deliver notifications.</p>
   <li><strong>Linking an account</strong> (optional, in <em>Settings &rarr; Account</em>): you can link your account with Sign in
     with Apple (iPhone and iPad) or Google Sign-In (Android), so your progress can be restored on a new device. We then receive the
     ID Apple or Google gives the game and the email address they share (with Sign in with Apple you can hide your email, in which
-    case we receive a relay address). We use it only to sign you in. Players under 13 are never asked to link an account, and
-    <em>Settings &rarr; Account</em> asks a grown-up first.</li>
+    case we receive a relay address). We use it only to sign you in. Players under 13, and players who have not answered the age
+    question, cannot link an account or sign in with Apple or Google: <em>Settings &rarr; Account</em> only tells them that their
+    progress is saved on the device. If an account was linked before the player's age group changed to under 13, its data is kept
+    and it can only be signed out or deleted.</li>
   <li id="delete-account"><strong>Deleting your account</strong>: <em>Settings &rarr; Account &rarr; Delete account</em> deletes your account, your
     cloud save, your notification token and the bug reports you sent from our servers, and revokes the game's Sign in with Apple
     access. The progress on your device stays (and is no longer backed up). You can also email us to delete your account.</li>
@@ -151,7 +156,13 @@ tracking in iOS <em>Settings → Privacy &amp; Security → Tracking</em>, and t
 write, up to three screenshots you choose to attach, and game details: the app version and build, the platform, device model,
 operating system version, screen size, language, the battle, mode, difficulty and wave you were on, a one-line summary of that
 fight, your campaign stars, how long the current session has lasted, and the most recent error messages. It does not include your
-name or contact details. To send it, the game signs in to Google Firebase with a random anonymous ID that is not linked to you.</p>
+name or contact details. The report is stored with your account's ID (section 2.2a), so that deleting your account also deletes
+your reports; if you linked your account with Apple or Google, that is the ID connected to your sign-in.</p>
+<p><strong>Players under 13</strong>, and players who have not answered the age question, cannot write anything or add screenshots:
+they pick what went wrong from a short list (such as &ldquo;The game froze&rdquo; or &ldquo;A purchase didn't work&rdquo;), and the
+report carries only that choice and the game details above. Like every report, it is stored with the player's anonymous
+account ID (section 2.2a), a random code that contains nothing personal, so that deleting the account also deletes the report.
+It never contains free text, screenshots or an email address.</p>
 <p>Reports are stored in our Google Firebase project and copied into our private bug tracker on GitHub, which only Studio H can
 read. They are deleted after 12 months. After sending, the game shows a report number; quote it if you want us to delete your
 report sooner. If you email us instead, we will see your email address and use it only to reply to you.</p>
@@ -191,8 +202,10 @@ You can turn them off at any time in
 <strong>Players under 13, and players who have not answered the age question, send no statistics at all.</strong></p>
 
 <h3>2.9 What the game does not do</h3>
-<p>Aegis has no public profiles, no chat and no messages between players. It does not ask for your location, contacts,
-microphone or camera (the bug report screen lets you pick screenshots from your photos).</p>
+<p>Aegis has no public profiles, no chat and no messages between players. It does not ask for your location, contacts or
+microphone. The bug report screen lets you pick screenshots from your photos; on iPhone and iPad the photo menu also offers
+<em>Take Photo</em>, and the game asks for the camera only if you choose it. On Android it opens only your photos. Players under
+13 cannot add screenshots.</p>
 
 <h2>3. How we use information</h2>
 <p>We use the information above only to run the game, deliver purchases, show optional ads, answer support requests and bug
@@ -212,11 +225,12 @@ involved in a merger or sale, this policy will continue to apply to your informa
 <p>Aegis is a strategy game with fantasy combat for players of all ages. It asks a neutral age question the first time it starts
 (section 2.1) and keeps only the age group on the device. For players under 13: ads are child-directed, rated for general
 audiences and never personalised; there is no tracking question; the game shows no limited-time countdowns, offer cards or
-offerings (tips); purchases and links to web pages ask a grown-up first; the game sends no statistics (section 2.8); they never see a prompt to link an account, and <em>Settings &rarr; Account</em>
-asks a grown-up first; and notifications from our server stay off unless a grown-up turns reminders on in Settings (section 2.6).
+offerings (tips); purchases and links to web pages ask a grown-up first; the game sends no statistics (section 2.8); they
+cannot link an account or sign in with Apple or Google (section 2.2a); a bug report from them is a choice from a short list plus
+game details and the anonymous account ID, with no text, no screenshots and no email address (section 2.5); and notifications from our server stay off unless a grown-up turns reminders on in Settings (section 2.6).
 Their anonymous account and cloud save are used only to keep their progress (section 2.2a). Crash reports are
 still sent, only to fix the game (section 2.7). We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your
-child has sent us personal information, for example in a bug report, contact
+child has sent us personal information, for example by email, contact
 <a href="mailto:developer@studiohgames.com">developer@studiohgames.com</a> and we will delete it. You can use Apple's
 Screen Time, or Google Family Link on Android, to require approval for purchases and to limit ad tracking.</p>
 
