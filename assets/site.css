@@ -106,7 +106,7 @@ p { margin: 0 0 1em; }
 .studio-hero { background: var(--black); color: #fff; padding: 48px 0 104px; text-align: center; border-bottom: 1px solid #16296a; }
 .studio-hero h1 { margin: 0 auto; line-height: 0; }
 /* Full logo with clear space (1/4 of the badge width) on every side */
-.studio-hero .logo { width: clamp(150px, 34vw, 200px); height: auto; margin: 0 auto; padding: clamp(38px, 8.5vw, 50px); box-sizing: content-box; }
+.studio-hero .logo { width: clamp(230px, 50vw, 340px); height: auto; margin: 0 auto; padding: clamp(12px, 3vw, 28px); box-sizing: content-box; image-rendering: auto; }
 .studio-hero .tagline { font: 700 clamp(1rem, 3.6vw, 1.25rem)/1.4 var(--font-title); text-transform: uppercase; letter-spacing: .14em; color: #fff; margin: 0 auto; max-width: 30em; }
 .studio-hero .rule { width: 72px; height: 3px; background: var(--blue); border: 0; margin: 18px auto 24px; }
 .studio-hero .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
