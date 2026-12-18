@@ -7,6 +7,13 @@
         "appID": "49W5X4G444.com.camelotcoding.hollowmere",
         "components": [{ "/": "/hollowmere/invite*" }],
         "paths": ["/hollowmere/invite*"]
+      },
+      {
+        "appIDs": ["49W5X4G444.com.araratacres.game"],
+        "components": [
+          { "/": "/ararat-acres/gift", "comment": "Ararat Acres gift and thank-you links" },
+          { "/": "/ararat-acres/gift/", "comment": "Same, with a trailing slash" }
+        ]
       }
     ]
   }

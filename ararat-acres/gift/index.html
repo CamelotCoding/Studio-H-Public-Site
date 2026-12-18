@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XDE1H2LTJW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XDE1H2LTJW', { page_location: location.origin + location.pathname });
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A gift in Ararat Acres</title>
+<meta name="description" content="A friend sent you a gift in Ararat Acres: After the Flood. Open the game to claim it.">
+<link rel="canonical" href="https://studiohgames.com/ararat-acres/gift/">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/brand/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/assets/brand/android-chrome-192x192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180">
+<meta name="theme-color" content="#8b5e3c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Studio H">
+<meta property="og:title" content="A gift in Ararat Acres">
+<meta property="og:description" content="A friend sent you a gift in Ararat Acres: After the Flood. Open the game to claim it.">
+<meta property="og:url" content="https://studiohgames.com/ararat-acres/gift/">
+<meta property="og:image" content="https://studiohgames.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A gift in Ararat Acres">
+<meta name="twitter:description" content="A friend sent you a gift in Ararat Acres: After the Flood. Open the game to claim it.">
+<meta name="twitter:image" content="https://studiohgames.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Saira:wght@700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .gift { text-align: center; max-width: 460px; }
+  .gift .actions { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin: 18px auto; max-width: 320px; }
+  .gift .actions .btn { justify-content: center; }
+  .gift small { display: block; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/brand/icon.svg" alt="" width="40" height="40"><span>Studio H</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/#games">Games</a>
+      <a href="/ararat-acres/">Ararat Acres</a>
+      <a href="/ararat-acres/#support">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="legal gift">
+<p class="crumbs"><a href="/ararat-acres/">Ararat Acres</a> › Gift</p>
+<h1>A gift from a friend</h1>
+<p>Open Ararat Acres to claim your gift.</p>
+<div class="actions">
+  <a class="btn" id="open" href="araratacres://gift/">Open Ararat Acres</a>
+  <a class="btn ghost" href="https://apps.apple.com/app/id6826015938">Get it on the App Store</a>
+  <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.araratacres.game">Get it on Google Play</a>
+</div>
+<small>Already have the game? Tap the gift link again after installing, and it opens in Ararat Acres.</small>
+</main>
+<script>
+  (function () {
+    var payload = (location.hash || '').replace(/^#/, '').replace(/[^A-Za-z0-9]/g, '').slice(0, 20);
+    var link = 'araratacres://gift/' + payload;
+    document.getElementById('open').setAttribute('href', link);
+    // Try the app once on Android (Chrome stays quiet if it is missing). iOS Safari shows an error
+    // box for an unknown scheme, so there the player taps the button instead.
+    if (payload && /Android/i.test(navigator.userAgent)) setTimeout(function () { location.href = link; }, 300);
+  })();
+</script>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span data-year>2026</span> Studio H · Colorado, USA</p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/#games">All games</a>
+      <a href="/ararat-acres/">Ararat Acres</a>
+      <a href="/ararat-acres/privacy/">Privacy Policy</a>
+      <a href="/ararat-acres/terms/">Terms of Use</a>
+      <a href="/ararat-acres/delete-account/">Delete account</a>
+      <a href="mailto:developer@studiohgames.com">developer@studiohgames.com</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

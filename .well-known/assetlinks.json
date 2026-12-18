@@ -11,5 +11,15 @@
         "49:C2:B6:07:E2:37:32:18:A2:39:48:47:FC:07:BB:10:AB:3E:CD:B4:33:CD:39:AB:56:B6:F0:F5:45:0B:40:8C"
       ]
     }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.araratacres.game",
+      "sha256_cert_fingerprints": [
+        "DF:B9:F2:74:C4:6D:DD:55:27:21:F9:ED:4A:DA:8D:A1:9D:1A:60:33:19:AE:15:47:6B:41:49:A4:1E:2E:D2:3C"
+      ]
+    }
   }
 ]
