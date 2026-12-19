@@ -14,7 +14,7 @@ external script. Edit a file, commit, push to `main`, and GitHub Pages publishes
 | `hollowmere/` | Hollowmere: Cozy Witch Farm |
 | `sevenfold/` | Sevenfold: The Broken Seal |
 | `camelot/` | Camelot Tea Legends: Idle Hero-Collector RPG |
-| `ararat-acres/` | Ararat Acres: After the Flood |
+| `ararat-acres/` | Ararat Acres: Bible Farm |
 | `leafy/` | Leafy Tycoon: Idle Plant Shop |
 | `picturepatch/` | Picture Patch: Cozy Idle Tapper |
 | `aegis/` | Aegis of the Ancients: Myth Tower Defense |
