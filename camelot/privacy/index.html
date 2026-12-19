@@ -55,14 +55,14 @@
 <main id="main" class="legal">
 <p class="crumbs"><a href="/camelot/">Camelot Tea Legends</a> › Privacy Policy</p>
 <h1>Camelot Tea Legends: Privacy Policy</h1>
-<p class="meta">Last updated: 16 December 2026 · Studio H</p>
+<p class="meta">Last updated: 19 December 2026 · Studio H</p>
 
 <div class="box">
   <strong>The short version.</strong> Camelot Tea Legends is made for everyone aged 9 and up, including children. There are
   no accounts, no chat and no social features. Your progress is saved on your device. The first time you play, the game
   asks for your birth year; if you are under 13 (or skip the question), the game turns on extra protections for children.
-  Ads are optional and come from Google AdMob. We use Google Firebase to count how the game is used and to learn about
-  crashes. Purchases go through Apple or Google, and money never buys random items. We do not sell anyone's information.
+  Ads are optional and come from Google AdMob. We use Google Firebase to count how the game is used (for players 13 and over only)
+  and to learn about crashes. Purchases go through Apple or Google, and money never buys random items. We do not sell anyone's information.
 </div>
 
 <h2>1. Who we are</h2>
@@ -114,23 +114,26 @@ services</a> and <a href="https://policies.google.com/privacy">Google's privacy 
 
 <h3>3.3 Game statistics and crash reports (Google Firebase)</h3>
 <ul>
-  <li><strong>Game statistics</strong> (Google Analytics for Firebase): which screens are opened, how far the story has
-    gone, which features are used, and similar app-usage events, with basic device details such as model, system version and
-    language. They help us understand how the game is played and improve it. They are tied to a random ID that Firebase
-    creates for the app, never to your name. <strong>In child mode</strong>, the statistics are limited to non-personal app
-    usage: no advertising identifier is used and nothing is personalised or used for advertising.</li>
-  <li><strong>Crash reports</strong> (Firebase Crashlytics): if the game crashes, a report says what went wrong and where
-    in the game's code, with the app version, device model, system version and the time. It contains nothing you type and no
-    advertising identifier, and is used only to fix the game.</li>
+  <li><strong>Game statistics</strong> (Google Analytics for Firebase, players 13 and over only): app-usage events such as
+    which screens are opened, tutorial steps, stages played, summons, purchases started and completed (with the product ID)
+    and ads watched, with basic device details such as model, system version and language. They help us understand how the
+    game is played and improve it. They are tied to a random ID that Firebase creates for the app, never to your name.
+    Analytics does not collect the advertising identifier, the iOS identifier for vendors (IDFV) or the Android ID, and ad
+    personalisation is always turned off in Analytics. <strong>In child mode, Firebase Analytics is turned off entirely</strong>
+    and no game statistics are collected.</li>
+  <li><strong>Crash reports</strong> (Firebase Crashlytics, every player, including children): if the game crashes or hits
+    an error, a report says what went wrong and where in the game's code, with the time, the screen that was open and the
+    last few actions in the game, plus the app version, device model and system version. No user ID is set. It contains
+    nothing you type and no advertising identifier, and is used only to fix the game.</li>
 </ul>
 
 <h3>3.4 Bug reports (only if you send one)</h3>
 <p>You can write a bug report in <em>Settings → Report a bug</em>. Nothing is sent until you choose to send it. A report
-contains what you write, any screenshots you choose to attach, the app version, your progress in the game, and a short trail
-of your last actions in the game (for example which screens you opened) and recent error messages. For players 13 and over
+contains what you write, the game version, your progress in the game, and a short trail of your last actions in the game
+(for example which screens you opened) and recent error messages. No screenshots are sent. For players 13 and over
 it also includes device details such as the device model, system and screen size. <strong>In child mode, device details are
-left out.</strong> Email addresses and long IDs are masked before sending. To send a report, the game uses Google Firebase
-with a random anonymous ID that is not linked to you. Reports are kept in our Firebase project and our private bug tracker,
+left out.</strong> Email addresses and long IDs are masked before sending. To send a report, the game uses an anonymous Google
+Firebase sign-in: the report is tied to a random ID that is not linked to your name or email. Reports are kept in our Firebase project and our private bug tracker,
 which only Studio H can read, and are deleted after 12 months. If you email us instead, we see your email address and use
 it only to reply.</p>
 
@@ -171,12 +174,13 @@ similar laws elsewhere. In child mode:</p>
 <ul>
   <li>ads are marked child-directed and under the age of consent, are never personalised and are rated G;</li>
   <li>there is no tracking question and no advertising identifier is used;</li>
-  <li>game statistics are limited to non-personal app usage, and crash reports contain nothing that identifies the child;</li>
+  <li>Firebase Analytics is turned off entirely, so no game statistics are collected, and crash reports contain nothing
+    that identifies the child (no user ID is set);</li>
   <li>bug reports leave out device details;</li>
   <li>a grown-up check guards purchases, links that leave the game, bug reports, the age answer and erasing the save.</li>
 </ul>
-<p><strong>What we collect from children:</strong> only the non-personal app-usage statistics and crash reports described in
-section 3.3, the technical information Google needs to deliver a non-personalised ad (section 3.2), and a bug report if
+<p><strong>What we collect from children:</strong> no game statistics (Firebase Analytics is off in child mode); only the
+crash reports described in section 3.3, the technical information Google needs to deliver a non-personalised ad (section 3.2), and a bug report if
 one is sent (section 3.4). The birth year and the game progress stay on the device. We do not ask children for their name,
 email or any contact details, and we do not require a child to give more information than is needed to play.</p>
 <p><strong>Parents' rights:</strong> a parent or guardian can ask us to review or delete information about their child, or
