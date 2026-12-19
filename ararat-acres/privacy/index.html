@@ -55,7 +55,7 @@
 <main id="main" class="legal">
 <p class="crumbs"><a href="/ararat-acres/">Ararat Acres</a> › Privacy Policy</p>
 <h1>Ararat Acres: After the Flood: Privacy Policy</h1>
-<p class="meta">Last updated: December 18, 2026 · Studio H</p>
+<p class="meta">Last updated: December 19, 2026 · Studio H</p>
 
 <div class="box">
   <strong>The short version.</strong> Ararat Acres is a farming game for players of all ages. Your farm is saved on
@@ -186,10 +186,11 @@ which Google uses only to deliver it).</p>
 <p>In-app purchases are processed by Apple (App Store, using StoreKit 2) or Google (Google Play). We never see your payment
 card or billing details. The game receives a confirmation of the purchase (product, transaction ID and the store's signed
 transaction) so it can deliver your item, and it can restore purchases through the store.</p>
-<p><strong>Purchase check.</strong> To protect against fraud, the game on iPhone and iPad may send each new purchase to a
-purchase-check service we run on Firebase (Cloud Functions and Firestore). It receives the signed transaction from Apple
-(product, transaction ID, purchase date and App Store country) and a random install ID, checks that the purchase is real and
-not refunded, and stores the transaction ID, product and install ID so one purchase can be claimed by one farm only. Apple
+<p><strong>Purchase check.</strong> To protect against fraud, the game sends each new purchase to a purchase-check service we run
+on Firebase (Cloud Functions and Firestore). On iPhone and iPad it receives the signed transaction from Apple (product,
+transaction ID, purchase date and App Store country); on Android it receives the Google Play purchase token and product, and
+our server asks Google Play to confirm the purchase. With it comes a random install ID. The service checks that the purchase
+is real and not refunded, and stores the transaction ID, product and install ID so one purchase can be claimed by one farm only. Apple
 and Google also tell our server about subscription renewals, refunds and cancellations (product, transaction IDs, dates and
 status; for Google, a scrambled copy of the purchase token). None of this is linked to your name, email address, game
 account or device identifiers.</p>
@@ -232,21 +233,25 @@ not receive it. The link holds only the gift and the day it was made.</p>
 <p>If you are signed in to Game Center, the game sends your level, weekly event tokens, puzzle stars and achievements to
 Apple's Game Center under your Game Center profile. Game Center is never used in Kids Mode.</p>
 
-<h3>2.13 Family &amp; Church Groups (iPhone and iPad)</h3>
-<p>Where this optional feature is available in your version of the game, you can join a group of up to 30 farms with a
-6-character code, stored in Apple's CloudKit public database. A group holds the group code, a group name and member names
-chosen from preset lists, farm levels, contributions to the weekly Feast, and help requests made from preset phrases. Members
-are identified by an anonymous CloudKit ID. There is no chat and no free text. Groups are never offered in Kids Mode.</p>
+<h3>2.13 Friends and co-ops</h3>
+<p>From level 5 (never in Kids Mode) you can add friends, join a co-op of up to 30 farms, visit friends' farms and trade
+goods at a roadside stall. For this our server (Google Firebase) keeps, with your anonymous game account: a display name made
+from preset words and numbers, your level, language, time-zone offset, whether you are 16 or over, when you last played, your
+weekly event tokens, a friend code, your friends, friend requests and blocks, your co-op and its weekly race results, help
+requests, a picture of what is built and growing on your farm (no personal data), the goods you put on your stall and who
+bought them, and reports you make. Other players see only your display name, level, farm picture, co-op name, likes and stall
+goods. There is no chat and no free text. If you choose "Suggest me to farmers" (16 and over only), active farmers near your
+level and language may see you as a suggestion. Players aged 13 to 15 are never suggested to other players.</p>
 
 <p>We do not collect your contacts, precise location, or photos other than the ones you choose to attach to a bug report.</p>
 
 <h2>3. How we use information</h2>
 <p>We use the information above only to run the game, back up and restore your farm, fix bugs and crashes, send
-notifications you agreed to, deliver, check and restore purchases, show ads, run Game Center and groups features you choose
+notifications you agreed to, deliver, check and restore purchases, show ads, run Game Center, friends and co-op features you choose
 to use, and meet legal obligations. We do not sell personal information, and we do not use it for profiling beyond the ad
 settings described above.</p>
 <p><strong>Legal bases (EU/UK):</strong> performance of our agreement with you (running the game, cloud save, backups,
-groups, delivering purchases), consent (personalised ads and push notifications, which you can withdraw at any time),
+friends and co-ops, delivering purchases), consent (personalised ads and push notifications, which you can withdraw at any time),
 legitimate interests (fixing bugs and crashes, preventing purchase fraud, and showing non-personalised ads that keep the game
 free), and legal obligations.</p>
 
@@ -256,12 +261,12 @@ play on:</p>
 <table>
   <tr><th>Provider</th><th>What for</th></tr>
   <tr><td>Google (Firebase)</td><td>Firebase Authentication (anonymous account, Sign in with Google), Cloud Firestore and
-    Cloud Storage (cloud save, bug reports), Cloud Functions (account deletion, purchase check, store notifications),
+    Cloud Storage (cloud save, bug reports, friends, co-ops, farm visits and the roadside stall), Cloud Functions (account deletion, purchase check, store notifications),
     Cloud Messaging (push), Crashlytics and Analytics (13+ only). Under the
     <a href="https://firebase.google.com/terms/data-processing-terms">Firebase data processing terms</a>; see
     <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</td></tr>
   <tr><td>Google (AdMob, Google Play)</td><td>Reward videos; Android purchases.</td></tr>
-  <tr><td>Apple</td><td>App Store purchases, Sign in with Apple, iCloud backup, Game Center, CloudKit groups, push delivery
+  <tr><td>Apple</td><td>App Store purchases, Sign in with Apple, iCloud backup, Game Center, push delivery
     on iPhone and iPad.</td></tr>
   <tr><td>GitHub</td><td>Our private code repository and issue tracker: a copy of each bug report (your words, pictures and
     the game-added details; no account number or farm copy) while we fix the problem, deleted after 12 months.</td></tr>
@@ -280,7 +285,7 @@ on Kids Mode, which:</p>
   <li>shows only optional reward videos that the child chooses to watch, rated G, never personalised and requested as
     directed to children, and never asks for tracking permission; a parent can switch the videos off on the parents' page,
     and then no ads are requested at all;</li>
-  <li>keeps Game Center, gifts and Family &amp; Church Groups off;</li>
+  <li>keeps Game Center, gifts, friends and co-ops off;</li>
   <li>asks a grown-up to pass a parent check before any purchase, outside link, bug report or account deletion, and before
     Kids Mode can be turned off; bug reports from Kids Mode cannot include photo library pictures or a copy of the farm.</li>
 </ul>
@@ -303,7 +308,9 @@ described here, we will delete it.</p>
   <li>Bug reports, their pictures and farm copies are deleted after 12 months (or with your account), including the copies
     on GitHub.</li>
   <li>The iCloud backup stays in your iCloud account until you delete it in your iCloud storage settings.</li>
-  <li>Group records stay in CloudKit while the group is in use; leaving a group removes you from its member list.</li>
+  <li>Friends and co-op data are kept while your account is in use and deleted with your account. A farm picture is
+    replaced each time you play; stall listings that were sold or taken back are deleted after 7 days; reports are kept
+    until we have looked at them, or deleted with either account.</li>
   <li>Purchase-check and store-notification records are kept as long as needed to prevent the same purchase being claimed
     twice and to handle refunds. Email us if you want them deleted.</li>
   <li>Firebase Analytics data is kept for 14 months, and Crashlytics crash reports for 90 days.</li>
