@@ -49,6 +49,9 @@ export async function finishLink(email) {
 export const onUser = (fn) => onAuthStateChanged(auth, fn);
 export const logOut = () => signOut(auth);
 
+/** The signed-in admin's ID token for our own server functions ('' when signed out). */
+export const idToken = async () => (auth.currentUser ? auth.currentUser.getIdToken() : '');
+
 /** Admins are listed in admins/{uid} (created in the Firebase console); the rules let a user read only their own. */
 export async function isAdmin(uid) {
   try {

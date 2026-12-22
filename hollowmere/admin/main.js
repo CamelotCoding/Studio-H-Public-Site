@@ -1,8 +1,9 @@
-// Admin page: sign-in flow (email link), the admin check, then the promo code and reported-name tools.
+// Admin page: sign-in flow (email link), the admin check, then the gift, promo code and reported-name tools.
 import { sendLink, isReturnLink, savedEmail, finishLink, onUser, logOut, isAdmin, errText } from './fb.js';
 import { loadCatalog, datalistsHtml } from './picks.js';
 import { promoSection } from './promo.js';
 import { reportsSection } from './reports.js';
+import { giftSection } from './send.js';
 
 const $ = (id) => document.getElementById(id);
 const views = ['v-loading', 'v-signin', 'v-sent', 'v-confirm', 'v-denied', 'v-tools'];
@@ -64,6 +65,7 @@ async function showTools() {
   } catch {
     say('catalog.json did not load: type ids directly.', 'warn');
   }
+  giftSection($('sec-gift'), say);
   await Promise.all([promoSection($('sec-promo'), say), reportsSection($('sec-reports'), say)]);
 }
 

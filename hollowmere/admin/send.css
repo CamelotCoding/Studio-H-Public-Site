@@ -1,0 +1,48 @@
+/* Hollowmere admin page › Send a gift: steps, player list, in-game preview card, summary and progress. */
+.sg h3 { font: 600 1.05rem/1.3 var(--font); color: var(--candle-soft); margin: 0 0 10px; text-transform: none; letter-spacing: 0; }
+.sg [hidden] { display: none; }
+.sg-form { border: 0; margin: 0; padding: 0; min-width: 0; }
+.sg-form[disabled] { opacity: .55; }
+.sg-step { border-top: 1px solid var(--line); padding: 16px 0 6px; }
+.sg-step p { overflow-wrap: anywhere; }
+.sg textarea, .sg select { display: block; width: 100%; margin-top: 4px; font: 400 1rem/1.4 var(--font); color: #fff; background: rgba(7, 13, 38, .7); border: 1px solid rgba(255, 184, 92, .35); border-radius: 10px; padding: 10px 12px; }
+.sg textarea { resize: vertical; }
+.sg-label { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; font-size: .95rem; margin: 0 0 6px; }
+.sg-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 14px; }
+.sg-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.sg-choice label { position: relative; display: flex; }
+.sg-choice span { flex: 1; display: grid; place-items: center; text-align: center; min-height: 46px; padding: 6px 10px; border: 2px solid rgba(255, 255, 255, .25); border-radius: 10px; font-weight: 600; font-size: .95rem; line-height: 1.2; cursor: pointer; }
+.sg-choice input:checked + span { border-color: var(--candle); background: rgba(255, 184, 92, .16); color: var(--candle-soft); }
+.sg-choice input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+.sg-found { margin-top: 12px; }
+.sg-found ul, .sg-history { list-style: none; margin: 0 0 12px; padding: 0; }
+.sg-found ul { max-height: 340px; overflow-y: auto; }
+.sg-found li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.sg-found li > div { min-width: 0; overflow-wrap: anywhere; }
+.sg-found li small, .sg-history small { display: block; color: var(--ink-soft); }
+.sg-found li.missing b { color: #ffd0c8; }
+.sg-found .ad-btn { flex: none; }
+.sg-inbox { display: grid; grid-template-columns: 40px 1fr; gap: 4px 10px; align-items: center; max-width: 380px; margin: 0 0 16px; padding: 12px; border-radius: 14px; border: 1px solid #e9c46a; background: linear-gradient(180deg, #fff3d6, #fff); color: #3b2a4a; }
+.sg-inbox > div { min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
+.sg-inbox small { display: block; color: #7a6a88; }
+.sg-inbox p { grid-column: 1 / -1; margin: 2px 0 0; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.sg-inbox .sg-gift { font-size: 13px; font-weight: 700; color: #4b2a6b; }
+.sg-av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #4b2a6b; }
+.sg-collect { grid-column: 1 / -1; justify-self: end; padding: 6px 14px; border-radius: 999px; background: #f2b84b; color: #3b2408; font-weight: 700; font-size: 13px; }
+.sg-check { margin: 4px 0 16px; }
+.sg-history .ad-btn { margin-top: 6px; }
+.sg-review { scroll-margin-top: 90px; }
+.sg-total small { color: var(--ink-soft); font-size: .9rem; }
+.sg-total { font-size: 1.15rem; margin: 0 0 12px; }
+.sg-sum { margin: 0 0 14px; }
+.sg-sum dt { color: var(--ink-soft); font-size: .9rem; }
+.sg-sum dd { margin: 0 0 10px; overflow-wrap: anywhere; }
+.sg-sum small { color: var(--ink-soft); }
+.sg-sum ul, .sg-review > ul { margin: 0 0 10px; padding-left: 1.1em; }
+.sg-sure { border: 2px solid var(--candle); border-radius: 12px; padding: 14px; margin: 0 0 12px; }
+.sg-sum .sg-bad { color: #ffd0c8; }
+.sg-sure > p { user-select: none; -webkit-user-select: none; }
+.sg-sure p { margin: 0 0 12px; }
+.sg-go > .ad-btn { width: 100%; margin-bottom: 12px; }
+.sg-review progress { width: 100%; height: 14px; accent-color: var(--candle); }
+.sg-history li { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }

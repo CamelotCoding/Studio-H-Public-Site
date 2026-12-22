@@ -20,6 +20,7 @@ export async function loadCatalog() {
   return catalog;
 }
 
+const known = (kind, id) => Boolean(catalog && catalog[kind] && catalog[kind].has(id));
 export const nameOf = (kind, id) => (catalog && catalog[kind] && catalog[kind].get(id)) || id;
 
 /** Picker rows' HTML plus a chips box; datalists are shared by every form on the page. */
@@ -35,15 +36,15 @@ export function datalistsHtml() {
   return KINDS.map((d) => `<datalist id="ad-${d.kind}-list">${[...catalog[d.kind]].map(([id, name]) => `<option value="${esc(name)} · ${esc(id)}"></option>`).join('')}</datalist>`).join('');
 }
 
-/** Wires the pickers in `box`; returns { reward(), load(reward) }. `warn(text)` shows a message. */
-export function wirePickers(box, warn) {
+/** Wires the pickers in `box`; returns { reward(), load(reward) }. `warn(text)` shows a message; `strict` refuses ids that are not in the catalog. */
+export function wirePickers(box, warn, { strict = false } = {}) {
   const picks = Object.fromEntries(KINDS.map((d) => [d.kind, {}]));
   const chips = box.querySelector('.ad-chips');
 
   const show = () => {
     chips.innerHTML = KINDS.flatMap((d) => Object.entries(picks[d.kind]).map(([id, n]) => {
-      const known = catalog[d.kind].has(id);
-      return `<button type="button" class="ad-chip${known ? '' : ' unknown'}" data-rm="${d.kind}" data-id="${esc(id)}" title="${esc(id)}">${esc(nameOf(d.kind, id))}${d.counted ? ` ×${n}` : ''}${known ? '' : ' (not in catalog)'} ✕</button>`;
+      const ok = known(d.kind, id);
+      return `<button type="button" class="ad-chip${ok ? '' : ' unknown'}" data-rm="${d.kind}" data-id="${esc(id)}" title="${esc(id)}">${esc(nameOf(d.kind, id))}${d.counted ? ` ×${n}` : ''}${ok ? '' : ' (not in catalog)'} ✕</button>`;
     })).join('');
   };
   chips.addEventListener('click', (e) => {
@@ -58,7 +59,8 @@ export function wirePickers(box, warn) {
       const input = box.querySelector(`[data-pick="${d.kind}"]`);
       const id = input.value.split(' · ').pop().trim();
       if (!/^[A-Za-z0-9_:.-]{1,64}$/.test(id)) return warn('Pick from the list or type an id.');
-      if (!catalog[d.kind].has(id) && !confirm(`"${id}" is not in the catalog, so the game may ignore it. Add it anyway?`)) return;
+      if (strict && !known(d.kind, id)) return warn(`"${id}" is not in the list. Pick one of the suggestions.`);
+      if (!known(d.kind, id) && !confirm(`"${id}" is not in the catalog, so the game may ignore it. Add it anyway?`)) return;
       const n = d.counted ? Math.min(d.max, Math.max(1, Math.floor(Number(box.querySelector(`[data-pick-n="${d.kind}"]`).value) || 1))) : 1;
       picks[d.kind][id] = d.counted ? Math.min(d.max, (picks[d.kind][id] || 0) + n) : 1;
       input.value = '';
