@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Hollowmere admin</title>
 <!--
-  Private Hollowmere admin page (not linked anywhere): send a gift or message to players (send*.js, server function
-  adminGift), plus promo codes and reported farm names, the same tools as the in-game Moderation screen. Sign-in is a Firebase email link; only uids listed in Firestore admins/{uid} get the tools.
+  Private Hollowmere admin page (not linked anywhere), top to bottom: reported farm names, send a gift or message to
+  players (send*.js, server function adminGift), promo codes. Names and codes are the same tools as the in-game Moderation screen. Sign-in is a Firebase email link; only uids listed in Firestore admins/{uid} get the tools.
 
   catalog.json (ids + English names for the reward pickers) is generated from the game repo, not by hand.
   To regenerate it, save this as a .ts file inside a checkout of this site (vite-node can't run scripts from /tmp),
@@ -79,9 +79,9 @@
 
   <section id="v-tools" hidden>
     <div class="ad-row-h ad-bar"><span class="ad-note">Signed in as <b id="who"></b></span><button class="ad-btn small ghost" type="button" data-signout>Sign out</button></div>
+    <section id="sec-reports" aria-label="Reported farm names"></section>
     <section id="sec-gift" aria-label="Send a gift"></section>
     <section id="sec-promo" aria-label="Promo codes"></section>
-    <section id="sec-reports" aria-label="Reported farm names"></section>
   </section>
   <div id="ad-lists"></div>
 </main>
