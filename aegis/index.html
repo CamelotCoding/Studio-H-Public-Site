@@ -273,26 +273,30 @@
 <script src="/assets/site.js" defer></script>
 <script>
   // ---- Aegis store links: the ONE place to change on launch day. ----
-  // While `live` is false the buttons read "Coming soon" and are not links.
-  // On launch day change `live: false` to `live: true` and nothing else.
+  // A store's button reads "Coming soon" (no link) until that store is live.
+  // On each store's launch day set its `live` entry to true and nothing else.
   const AEGIS_STORES = {
-    live: false,
+    live: { appStore: false, googlePlay: true },
     appStore: 'https://apps.apple.com/app/id6821706267',
     googlePlay: 'https://play.google.com/store/apps/details?id=com.aegisancients.game',
   };
-  if (AEGIS_STORES.live) {
-    const labels = { appStore: ['Download on the', 'App Store'], googlePlay: ['Get it on', 'Google Play'] };
-    document.querySelectorAll('[data-aegis-store]').forEach((a) => {
-      const key = a.dataset.aegisStore;
-      a.href = AEGIS_STORES[key];
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.removeAttribute('aria-disabled');
-      a.setAttribute('aria-label', `${labels[key][0]} ${labels[key][1]}`);
-      a.querySelector('small').textContent = labels[key][0];
-    });
-    const note = document.querySelector('[data-aegis-note]');
-    if (note) note.textContent = 'Out now. Free to play on iPhone, iPad and Android.';
+  const labels = { appStore: ['Download on the', 'App Store'], googlePlay: ['Get it on', 'Google Play'] };
+  document.querySelectorAll('[data-aegis-store]').forEach((a) => {
+    const key = a.dataset.aegisStore;
+    if (!AEGIS_STORES.live[key]) return;
+    a.href = AEGIS_STORES[key];
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.removeAttribute('aria-disabled');
+    a.setAttribute('aria-label', `${labels[key][0]} ${labels[key][1]}`);
+    a.querySelector('small').textContent = labels[key][0];
+  });
+  const note = document.querySelector('[data-aegis-note]');
+  if (note) {
+    const { appStore, googlePlay } = AEGIS_STORES.live;
+    if (appStore && googlePlay) note.textContent = 'Out now. Free to play on iPhone, iPad and Android.';
+    else if (googlePlay) note.textContent = 'Out now on Android. Coming soon to iPhone and iPad.';
+    else if (appStore) note.textContent = 'Out now on iPhone and iPad. Coming soon to Android.';
   }
 </script>
 </body>
