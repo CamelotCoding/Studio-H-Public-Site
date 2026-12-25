@@ -103,6 +103,8 @@
     document.getElementById('code').textContent = raw;
     document.getElementById('steps').textContent = 'Install the game, open Friends and enter this code.';
     document.getElementById('code-block').hidden = false;
+    // Google Play hands this referrer to the game after the install, so it knows who sent the invite.
+    document.querySelector('a[href^="https://play.google.com/"]').href = 'https://play.google.com/store/apps/details?id=com.camelotcoding.hollowmere&referrer=' + encodeURIComponent('c=' + raw);
     var done = document.getElementById('copied');
     function selectFallback() {
       var ta = document.createElement('textarea');
