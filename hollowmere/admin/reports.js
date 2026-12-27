@@ -7,6 +7,21 @@ import { esc } from './picks.js';
 
 const PAGE = 100;
 
+/** Report reason ids (the game's report choices) and their names here. */
+const REASONS = new Map([
+  ['name', 'Rude or unkind farm name'],
+  ['private', 'Name shares private information'],
+  ['pretend', 'Pretending to be someone else'],
+  ['bother', "Won't leave me alone"],
+  ['cheat', 'Unfair play'],
+  ['farm', 'Unkind farm (older versions)'],
+  ['other', 'Something else'],
+]);
+
+/** Reason names, most reported first, with how many of each when they differ; `reasons` maps id to count. */
+const reasonText = (reasons) => [...reasons].sort((a, b) => b[1] - a[1])
+  .map(([id, n]) => (REASONS.get(id) || String(id ?? '')) + (reasons.size > 1 ? ` (${n})` : '')).join(', ');
+
 const ago = (ms) => {
   const m = Math.max(0, Math.round((Date.now() - ms) / 60000));
   if (m < 60) return `${m} min ago`;
@@ -20,9 +35,9 @@ async function listReports(before) {
   const reps = (await getDocs(query(collection(db, 'reports'), ...cons))).docs.map((d) => d.data());
   const by = new Map();
   for (const r of reps) {
-    const g = by.get(r.target) || { target: r.target, name: r.name, count: 0, reasons: [], at: r.at, status: '' };
+    const g = by.get(r.target) || { target: r.target, name: r.name, count: 0, reasons: new Map(), at: r.at, status: '' };
     g.count++;
-    if (!g.reasons.includes(r.reason)) g.reasons.push(r.reason);
+    g.reasons.set(r.reason, (g.reasons.get(r.reason) || 0) + 1);
     by.set(r.target, g);
   }
   const groups = [...by.values()];
@@ -37,12 +52,12 @@ async function listReports(before) {
 }
 
 function merge(into, more) {
-  const by = new Map(into.map((g) => [g.target, { ...g, reasons: [...g.reasons] }]));
+  const by = new Map(into.map((g) => [g.target, { ...g, reasons: new Map(g.reasons) }]));
   for (const g of more) {
     const cur = by.get(g.target);
-    if (!cur) { by.set(g.target, { ...g, reasons: [...g.reasons] }); continue; }
+    if (!cur) { by.set(g.target, { ...g, reasons: new Map(g.reasons) }); continue; }
     cur.count += g.count;
-    for (const r of g.reasons) if (!cur.reasons.includes(r)) cur.reasons.push(r);
+    for (const [r, n] of g.reasons) cur.reasons.set(r, (cur.reasons.get(r) || 0) + n);
   }
   return [...by.values()];
 }
@@ -79,7 +94,7 @@ export function reportsSection(root, say) {
     root.innerHTML = `<div class="ad-row-h"><h2 class="ad-h">Reported farm names</h2><button type="button" class="ad-btn small ghost" data-reload>Refresh</button></div>
       ${groups.length ? groups.map((g, i) => `
       <div class="ad-card ad-report"><div class="ad-count">${g.count}</div>
-        <div class="ad-who"><b>${esc(g.name || '(no name)')}</b><small>${esc(g.reasons.join(', '))} · ${ago(g.at)} · ${esc(g.status)}</small><small class="ad-uid">${esc(g.target)}</small></div>
+        <div class="ad-who"><b>${esc(g.name || '(no name)')}</b><small>${esc(reasonText(g.reasons))} · ${ago(g.at)} · ${esc(g.status)}</small><small class="ad-uid">${esc(g.target)}</small></div>
         <div class="ad-btns"><button type="button" class="ad-btn small primary" data-ok="${i}">Approve</button><button type="button" class="ad-btn small ghost" data-hide="${i}">Hide name</button></div>
       </div>`).join('') : '<p class="ad-note">No reports waiting.</p>'}
       ${next !== null ? '<button type="button" class="ad-btn ghost" data-more>Load more reports</button>' : ''}`;
