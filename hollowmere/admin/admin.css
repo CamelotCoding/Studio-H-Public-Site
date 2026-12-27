@@ -56,6 +56,10 @@ summary.ad-h { cursor: pointer; margin: 0; }
 .ad-who small { color: var(--ink-soft); }
 .ad-uid { font-family: ui-monospace, monospace; font-size: .75rem; word-break: break-all; }
 .ad-btns { display: flex; gap: 6px; }
+@media (max-width: 599px) {
+  .ad-report .ad-who { overflow-wrap: anywhere; }
+  .ad-report .ad-btns { flex-basis: 100%; }
+}
 .ad-toast { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 30; margin: 0 auto; max-width: 520px; padding: 12px 14px; border-radius: 12px; font-weight: 600; box-shadow: 0 10px 30px -8px rgba(0, 0, 0, .7); }
 .ad-toast.good { background: #1f4a2b; border: 1px solid var(--moss); }
 .ad-toast.warn { background: #4a1f24; border: 1px solid var(--rose); }
