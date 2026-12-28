@@ -19,6 +19,7 @@ external script. Edit a file, commit, push to `main`, and GitHub Pages publishes
 | `picturepatch/` | Picture Patch: Cozy Idle Tapper |
 | `aegis/` | Aegis of the Ancients: Myth Tower Defense |
 | `brightwake/` | Brightwake: a 2D pixel MMORPG in closed beta (web, no App Store links) |
+| `hollowmere/guide/` | Hollowmere player guide (same wiki template; `pages.js` sets `label`); numbers come from the game code, check them at each game update |
 | `brightwake/wiki/` | Brightwake player wiki: one folder per topic page, plus `pages.js` (the page list) |
 | `<game>/index.html` | Game page: hero, features, screenshots, FAQ, Support (this is the App Store **Support URL**) |
 | `<game>/privacy/index.html` | The game's Privacy Policy (e.g. `https://studiohgames.com/hollowmere/privacy/`) |

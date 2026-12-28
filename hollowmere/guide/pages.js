@@ -4,6 +4,7 @@ window.WIKI = {
   game: 'Hollowmere',
   gameUrl: '/hollowmere/',
   base: '/hollowmere/guide/',
+  label: 'Guide pages',
   pages: [
     { slug: "", title: "Guide home", summary: "Every page in the Hollowmere player guide." },
     { slug: "getting-started", title: "Getting started", summary: "Beginner tips: planting, brewing your first potion, orders, plots and the daily calendar.", keywords: "beginner new player tips tutorial start hazel sootling morwen coins moonstones plots daily login calendar orders grow-gro" },

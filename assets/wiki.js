@@ -33,7 +33,7 @@
   if (side) {
     const items = [el('li', { className: 'back' }, [link(W.gameUrl, '← Back to ' + W.game)])];
     W.pages.forEach((p, i) => items.push(el('li', {}, [link(urlOf(p), p.title, i === current)])));
-    const nav = el('nav', { label: W.game + ' wiki' }, [box('Wiki pages', 'wiki-nav', items)]);
+    const nav = el('nav', { label: W.game + (W.label ? ' guide' : ' wiki') }, [box(W.label || 'Wiki pages', 'wiki-nav', items)]);
     side.replaceChildren(nav);
 
     const article = document.querySelector('.wiki-article');
