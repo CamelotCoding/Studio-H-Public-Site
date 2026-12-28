@@ -34,7 +34,7 @@ external script. Edit a file, commit, push to `main`, and GitHub Pages publishes
 | `404.html` | "Page not found" page (GitHub Pages serves it automatically) |
 | `app-ads.txt` | AdMob authorised sellers file (must stay at the site root) |
 | `CNAME` | Custom domain for GitHub Pages (`studiohgames.com`) |
-| `robots.txt`, `sitemap.xml` | For search engines |
+| `robots.txt`, `sitemap.xml` | For search engines; `sitemap.xml` is written by `node tools/sitemap.mjs` |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 Every page repeats the same header and footer (there is no build step to include them), so a change to the
@@ -191,3 +191,19 @@ Afterwards these should all work:
 - <https://studiohgames.com/hollowmere/> (App Store Support URL and Marketing URL)
 - <https://studiohgames.com/hollowmere/privacy/> (App Store Privacy Policy URL)
 - <https://studiohgames.com/app-ads.txt> (then in AdMob: *Apps → app-ads.txt* to re-check)
+
+## Search (SEO) rules
+
+- `<title>` at most 60 characters, with the words players search (genre and platforms), e.g.
+  "Hollowmere: Cozy Witch Farming Game for iPhone & Android".
+- `<meta name="description">` at most 155 characters (Google cuts longer ones).
+- Every public page has a canonical link and a `<script type="application/ld+json">` block before `</head>`:
+  the home page has the Studio H `Organization` (alternate name "Studio H Games", to tell us apart from
+  Hachette's board-game Studio H) and `WebSite`; each game page has a `VideoGame` (plus `MobileApplication` for
+  phone games) with store links in `sameAs` and a free `Offer` once it is live, and a `FAQPage` built from its
+  `<details>` FAQ; every other page has a `BreadcrumbList`. When a FAQ question changes, change it in both places.
+- Store ratings go in structured data only if the page itself shows them.
+- `hollowmere/download/` is the ad landing page; its canonical points to `/hollowmere/` so the two don't compete
+  in search, and it is left out of the sitemap.
+- Private pages (`admin`, `invite`, `gift`) carry `noindex`; the sitemap script skips them.
+- After adding, removing or changing pages, run `node tools/sitemap.mjs` and commit `sitemap.xml`.
