@@ -1,9 +1,11 @@
-// Admin page › Reported farm names: the paged report queue with Approve / Hide name (the same reads and writes as the in-game panel, src/services/social/moderation.ts).
-import { db, auth, errText } from './fb.js';
+// Admin page › Reported farm names: the paged report queue with Approve / Hide name (same reads as the in-game panel, src/services/social/moderation.ts), and under it the hidden names.
+import { db, errText } from './fb.js';
 import {
-  collection, doc, getDoc, getDocs, setDoc, writeBatch, query, where, orderBy, limit,
+  collection, doc, getDoc, getDocs, query, where, orderBy, limit,
 } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 import { esc } from './picks.js';
+import { moderate } from './hiddenNotice.js';
+import { hiddenSection, noticePanel } from './hiddenNames.js';
 
 const PAGE = 100;
 
@@ -62,22 +64,11 @@ function merge(into, more) {
   return [...by.values()];
 }
 
-/** Approve the name (shown again) or hide it, then clear its reports and flags. */
-async function moderate(target, status, name) {
-  await setDoc(doc(db, 'moderation', target), { status, name: String(name).slice(0, 24), at: Date.now(), by: auth.currentUser.uid });
-  const reps = await getDocs(query(collection(db, 'reports'), where('target', '==', target)));
-  const flags = await getDocs(collection(db, 'flags', target, 'from'));
-  const refs = [...reps.docs, ...flags.docs].map((d) => d.ref);
-  for (let i = 0; i < refs.length; i += 400) {
-    const b = writeBatch(db);
-    refs.slice(i, i + 400).forEach((r) => b.delete(r));
-    await b.commit();
-  }
-  return status === 'ok' ? 'Name approved.' : 'Name hidden.';
-}
-
 /** The "Reported farm names" section. `say(text, kind)` shows a message. */
-export function reportsSection(root, say) {
+export function reportsSection(sec, say) {
+  sec.innerHTML = '<div></div><div></div>';
+  const [root, hiddenRoot] = sec.children;
+  const hidden = hiddenSection(hiddenRoot, say, () => render());
   let groups = [];
   let next = null;
 
@@ -105,17 +96,21 @@ export function reportsSection(root, say) {
     if (!b) return;
     if (b.matches('[data-reload]')) return render();
     if (b.matches('[data-more]')) { b.disabled = true; return render(true); }
-    const i = b.dataset.ok ?? b.dataset.hide;
-    if (i === undefined) return;
-    const g = groups[Number(i)];
+    if (b.dataset.hide !== undefined) {
+      const g = groups[Number(b.dataset.hide)];
+      return noticePanel(b.closest('.ad-report'), { uid: g.target, name: g.name || '', hide: true }, say, async () => { await Promise.all([render(), hidden.render()]); });
+    }
+    if (b.dataset.ok === undefined) return;
+    const g = groups[Number(b.dataset.ok)];
     b.disabled = true;
     try {
-      say(await moderate(g.target, b.dataset.ok !== undefined ? 'ok' : 'hidden', g.name || ''), 'good');
+      await moderate(g.target, 'ok', g.name || '');
+      say('Name approved.', 'good');
     } catch (err) {
       say(errText(err), 'warn');
     }
-    await render();
+    await Promise.all([render(), hidden.render()]);
   });
 
-  return render();
+  return Promise.all([render(), hidden.render()]);
 }
