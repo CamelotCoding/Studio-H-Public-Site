@@ -20,6 +20,7 @@ external script. Edit a file, commit, push to `main`, and GitHub Pages publishes
 | `aegis/` | Aegis of the Ancients: Myth Tower Defense |
 | `brightwake/` | Brightwake: a 2D pixel MMORPG in closed beta (web, no App Store links) |
 | `hollowmere/guide/` | Hollowmere player guide (same wiki template; `pages.js` sets `label`); numbers come from the game code, check them at each game update |
+| `hollowmere/invite/` | Page behind every friend invite link, and its preview card. Text: `index.html` (English) and `i18n/<code>.json` (same keys as `en.json`; a missing file shows English). `GAME_12_LIVE` in `invite.js` switches the Android wording when version 1.2 is out. Check with `node --test tools/invite.test.mjs` |
 | `brightwake/wiki/` | Brightwake player wiki: one folder per topic page, plus `pages.js` (the page list) |
 | `<game>/index.html` | Game page: hero, features, screenshots, FAQ, Support (this is the App Store **Support URL**) |
 | `<game>/privacy/index.html` | The game's Privacy Policy (e.g. `https://studiohgames.com/hollowmere/privacy/`) |
@@ -45,7 +46,8 @@ Every page's `<head>` links the brand favicon set (`/assets/brand/`) and the Goo
 the Studio H icon and name. Game pages keep their own hero art, `og.png` and `theme-color`.
 
 Every page's `<head>` must also start with the Google Analytics 4 tag (`gtag.js`, Measurement ID `G-XDE1H2LTJW`):
-copy it from any existing page when adding a new one.
+copy it from any existing page when adding a new one. Exception: `hollowmere/invite/` has no Analytics, because
+its address and links hold a player's friend code.
 
 **Theme** (`assets/site.css`): the brand colours are Black `#000000`, Deep Navy `#09163C`, Electric Blue
 `#2359F5` and White `#FFFFFF`, as CSS variables at the top of the file; dark mode follows the visitor's system

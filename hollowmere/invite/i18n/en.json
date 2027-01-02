@@ -1,0 +1,17 @@
+{
+  "title": "A friend invited you to Hollowmere",
+  "intro": "Grow a cozy witch farm and visit each other.",
+  "iphone_1": "Your invitation is copied when you tap the button.",
+  "iphone_2": "Play the short start, then tap the *heart* and *Paste*.",
+  "iphone_again": "Already installed? *Tap your friend's link again* in the chat.",
+  "android_1": "Install the game from this button.",
+  "android_2": "Open it and play the short start. The game will ask if you want to be friends.",
+  "android_2_v12": "Open it and play. You two will be friends, nothing to type.",
+  "android_have": "I already have the game",
+  "nocode_1": "Install the game and play the short start.",
+  "nocode_2": "Tap the *heart* and enter your friend's code.",
+  "scan": "Scan this with your phone to open your invitation there.",
+  "code_label": "Friend's code:",
+  "privacy": "Privacy",
+  "terms": "Terms"
+}
