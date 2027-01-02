@@ -12,6 +12,8 @@
   "nocode_2": "Tap the *heart* and enter your friend's code.",
   "scan": "Scan this with your phone to open your invitation there.",
   "code_label": "Friend's code:",
+  "other_android": "On Android? Get it on Google Play",
+  "other_iphone": "On iPhone? Get it on the App Store",
   "privacy": "Privacy",
   "terms": "Terms"
 }

@@ -124,7 +124,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     const byId = (id) => document.getElementById(id);
     byId('code').textContent = inv.code || '';
-    byId('play').href = playLink(inv);
+    byId('play').href = byId('other-play').href = playLink(inv);
     byId('have').href = openLink(inv);
     if (device === 'iphone' && inv.code) byId('apple').addEventListener('click', () => copyNow(inviteLink(inv)));
     if (device === 'computer') {

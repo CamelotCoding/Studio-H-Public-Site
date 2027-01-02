@@ -92,6 +92,15 @@ test('the code stays on the page: no Analytics, nothing loaded from elsewhere, n
   for (const [, url] of html.matchAll(/(?:\bsrc="|<link[^>]+href="|url\(')([^"']+)/g)) assert.doesNotMatch(url, /^(https?:)?\/\//, url);
 });
 
+test('each phone page also leads to the other store, the computer page does not need it', () => {
+  const line = (on, id, key, store) => new RegExp(`<p class="other" data-on="${on}"><a id="${id}" href="${store}[^"]+" data-i18n="${key}">`);
+  assert.match(html, line('iphone', 'other-play', 'other_android', 'https://play\\.google\\.com/'));
+  assert.match(html, line('android', 'other-apple', 'other_iphone', 'https://apps\\.apple\\.com/'));
+  assert.equal(html.match(/class="other"/g).length, 2);
+  // the Play link there gets the same referrer as the main button
+  assert.match(readFileSync(`${DIR}invite.js`, 'utf8'), /byId\('play'\)\.href = byId\('other-play'\)\.href = playLink\(inv\)/);
+});
+
 test('preview card', () => {
   const og = Object.fromEntries([...html.matchAll(/<meta property="og:([\w:]+)" content="([^"]+)">/g)].map((m) => [m[1], m[2]]));
   assert.ok(og.description.length < 80);
