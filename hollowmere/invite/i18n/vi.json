@@ -1,0 +1,19 @@
+{
+  "title": "Một người bạn mời bạn đến Hollowmere",
+  "intro": "Chăm nông trại phù thủy ấm cúng và ghé thăm nhau.",
+  "iphone_1": "Lời mời được sao chép khi bạn chạm vào nút.",
+  "iphone_2": "Chơi đoạn mở đầu ngắn, rồi chạm *trái tim* và *Dán*.",
+  "iphone_again": "Đã cài rồi? *Chạm lại vào liên kết của bạn ấy* trong cuộc trò chuyện.",
+  "android_1": "Cài trò chơi bằng nút này.",
+  "android_2": "Mở trò chơi và chơi đoạn mở đầu ngắn. Trò chơi sẽ hỏi bạn có muốn kết bạn không.",
+  "android_2_v12": "Mở trò chơi và chơi. Hai bạn sẽ thành bạn bè, không cần nhập gì cả.",
+  "android_have": "Mình đã có trò chơi rồi",
+  "nocode_1": "Cài trò chơi và chơi đoạn mở đầu ngắn.",
+  "nocode_2": "Chạm *trái tim* và nhập mã của bạn ấy.",
+  "scan": "Quét bằng điện thoại để mở lời mời trên đó.",
+  "code_label": "Mã bạn bè:",
+  "other_android": "Dùng Android? Tải trên Google Play",
+  "other_iphone": "Dùng iPhone? Tải trên App Store",
+  "privacy": "Quyền riêng tư",
+  "terms": "Điều khoản"
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Ein Freund hat dich zu Hollowmere eingeladen",
+  "intro": "Baue einen gemütlichen Hexenhof auf und besucht euch gegenseitig.",
+  "iphone_1": "Deine Einladung wird kopiert, wenn du auf den Button tippst.",
+  "iphone_2": "Spiel den kurzen Anfang, dann tippe auf das *Herz* und auf *Einfügen*.",
+  "iphone_again": "Schon installiert? *Tippe im Chat noch einmal auf den Link deines Freundes*.",
+  "android_1": "Installiere das Spiel über diesen Button.",
+  "android_2": "Öffne es und spiel den kurzen Anfang. Das Spiel fragt dich, ob ihr Freunde werden wollt.",
+  "android_2_v12": "Öffne es und spiel. Ihr werdet Freunde, ganz ohne Tippen.",
+  "android_have": "Ich habe das Spiel schon",
+  "nocode_1": "Installiere das Spiel und spiel den kurzen Anfang.",
+  "nocode_2": "Tippe auf das *Herz* und gib den Code deines Freundes ein.",
+  "scan": "Scanne das mit deinem Handy, um deine Einladung dort zu öffnen.",
+  "code_label": "Freundescode:",
+  "other_android": "Android-Handy? Hol es dir bei Google Play",
+  "other_iphone": "iPhone? Hol es dir im App Store",
+  "privacy": "Datenschutzerklärung",
+  "terms": "Nutzungsbedingungen"
+}

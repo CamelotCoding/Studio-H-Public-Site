@@ -1,0 +1,19 @@
+{
+  "title": "Un ami t'invite sur Hollowmere",
+  "intro": "Fais grandir une douce ferme de sorcière et rendez-vous visite.",
+  "iphone_1": "Ton invitation est copiée quand tu touches le bouton.",
+  "iphone_2": "Joue le court début, puis touche le *cœur* et *Coller*.",
+  "iphone_again": "Déjà installé ? *Touche à nouveau le lien de ton ami* dans la discussion.",
+  "android_1": "Installe le jeu avec ce bouton.",
+  "android_2": "Ouvre-le et joue le court début. Le jeu te demandera si vous voulez devenir amis.",
+  "android_2_v12": "Ouvre-le et joue. Vous serez amis, sans rien à saisir.",
+  "android_have": "J'ai déjà le jeu",
+  "nocode_1": "Installe le jeu et joue le court début.",
+  "nocode_2": "Touche le *cœur* et saisis le code de ton ami.",
+  "scan": "Scanne ceci avec ton téléphone pour y ouvrir ton invitation.",
+  "code_label": "Code ami :",
+  "other_android": "Sur Android ? Disponible sur Google Play",
+  "other_iphone": "Sur iPhone ? Disponible dans l'App Store",
+  "privacy": "Politique de confidentialité",
+  "terms": "Conditions d'utilisation"
+}

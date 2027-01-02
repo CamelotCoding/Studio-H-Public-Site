@@ -1,0 +1,19 @@
+{
+  "title": "Um amigo convidou você para Hollowmere",
+  "intro": "Cultive uma aconchegante fazenda de bruxas e visitem um ao outro.",
+  "iphone_1": "Seu convite é copiado quando você toca no botão.",
+  "iphone_2": "Jogue o começo curtinho e depois toque no *coração* e em *Colar*.",
+  "iphone_again": "Já instalou? *Toque de novo no link do seu amigo* no chat.",
+  "android_1": "Instale o jogo por este botão.",
+  "android_2": "Abra e jogue o começo curtinho. O jogo vai perguntar se vocês querem ser amigos.",
+  "android_2_v12": "Abra e jogue. Vocês vão virar amigos, sem digitar nada.",
+  "android_have": "Já tenho o jogo",
+  "nocode_1": "Instale o jogo e jogue o começo curtinho.",
+  "nocode_2": "Toque no *coração* e digite o código do seu amigo.",
+  "scan": "Escaneie com o celular para abrir seu convite nele.",
+  "code_label": "Código de amizade:",
+  "other_android": "Usa Android? Baixe no Google Play",
+  "other_iphone": "Usa iPhone? Baixe na App Store",
+  "privacy": "Privacidade",
+  "terms": "Termos de Uso"
+}

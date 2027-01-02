@@ -1,0 +1,19 @@
+{
+  "title": "Znajomy zaprasza Cię do Hollowmere",
+  "intro": "Rozwijaj przytulną farmę czarownicy i odwiedzajcie się nawzajem.",
+  "iphone_1": "Zaproszenie skopiuje się, gdy dotkniesz przycisku.",
+  "iphone_2": "Przejdź krótki początek, potem dotknij *serca* i *Wklej*.",
+  "iphone_again": "Masz już grę? *Dotknij ponownie linku od znajomego* na czacie.",
+  "android_1": "Zainstaluj grę tym przyciskiem.",
+  "android_2": "Otwórz ją i przejdź krótki początek. Gra zapyta, czy chcecie zostać znajomymi.",
+  "android_2_v12": "Otwórz ją i graj. Zostaniecie znajomymi, bez wpisywania czegokolwiek.",
+  "android_have": "Mam już grę",
+  "nocode_1": "Zainstaluj grę i przejdź krótki początek.",
+  "nocode_2": "Dotknij *serca* i wpisz kod znajomego.",
+  "scan": "Zeskanuj to telefonem, by otworzyć na nim zaproszenie.",
+  "code_label": "Kod znajomego:",
+  "other_android": "Masz Androida? Pobierz z Google Play",
+  "other_iphone": "Masz iPhone'a? Pobierz z App Store",
+  "privacy": "Polityka prywatności",
+  "terms": "Warunki korzystania"
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Bir arkadaşın seni Hollowmere'a davet etti",
+  "intro": "Sevimli bir cadı çiftliği büyüt, birbirinizi ziyaret edin.",
+  "iphone_1": "Düğmeye dokununca davetin kopyalanır.",
+  "iphone_2": "Kısa başlangıcı oyna, sonra *kalbe* ve *Yapıştır*'a dokun.",
+  "iphone_again": "Zaten yüklü mü? Sohbette *arkadaşının bağlantısına tekrar dokun*.",
+  "android_1": "Oyunu bu düğmeden yükle.",
+  "android_2": "Oyunu aç ve kısa başlangıcı oyna. Oyun arkadaş olmak isteyip istemediğini soracak.",
+  "android_2_v12": "Oyunu aç ve oyna. Arkadaş olacaksınız, bir şey yazmana gerek yok.",
+  "android_have": "Oyun bende zaten var",
+  "nocode_1": "Oyunu yükle ve kısa başlangıcı oyna.",
+  "nocode_2": "*Kalbe* dokun ve arkadaşının kodunu gir.",
+  "scan": "Davetini orada açmak için bunu telefonunla tara.",
+  "code_label": "Arkadaşının kodu:",
+  "other_android": "Android mi kullanıyorsun? Google Play'den indir",
+  "other_iphone": "iPhone mu kullanıyorsun? App Store'dan indir",
+  "privacy": "Gizlilik",
+  "terms": "Koşullar"
+}
